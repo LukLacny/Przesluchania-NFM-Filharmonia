@@ -3,8 +3,8 @@
 :root{
   --bg:#eef1f5; --surface:#ffffff; --fg:#1a2230; --muted:#5d6878; --line:#d5dbe4;
   --stage:#e8dccb; --stage-edge:#c9b79c; --seat:#f7f4ee; --seat-stroke:#9a8a72; --seat-text:#3a3226;
-  --mand:#06401B; --add:#4CAF6A; --add-ink:#2F8A4C; --add-text:#ffffff; --ring:#ffffff; --sel:#E0303A; --none:#DADDE2; --none-text:#7a8494;
-  --on-color:#ffffff; --accent:#1F7A3C;
+  --mand:#B35A00; --add:#4CAF6A; --add-ink:#2F8A4C; --add-text:#ffffff; --ring:#ffffff; --sel:#E0303A; --aud:#1F5A3D; --none:#DADDE2; --none-text:#7a8494;
+  --on-color:#ffffff; --accent:#B35A00;
   --f-display:"Bricolage Grotesque", "Archivo", system-ui, sans-serif;
   --f-body:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -59,15 +59,15 @@ svg#stage{display:block;width:100%;min-width:720px;height:auto}
 .seat:focus-visible circle.body{stroke:var(--accent);stroke-width:3.5}
 .seat.st-sec circle.body,.seat.st-rada circle.body,.seat.st-fam circle.body,.seat.st-addm circle.body{fill:var(--mand);stroke:var(--ring);stroke-width:2}
 .seat.st-opt circle.body,.seat.st-all circle.body{fill:var(--add);stroke:var(--ring);stroke-width:2}
-.seat.st-sel circle.body{fill:var(--sel);stroke:var(--fg);stroke-width:3}
-.seat.st-selm circle.body{fill:var(--mand);stroke:var(--sel);stroke-width:3.5}
-.seat.st-selm text{fill:var(--on-color)}
+.seat.st-sel circle.body{fill:var(--aud);stroke:#fff;stroke-width:3}
+.seat.st-selm circle.body{fill:var(--pick);stroke:var(--aud);stroke-width:3.5}
+.seat.st-selm text{fill:#3d1f00}
 .seat.st-none circle.body{fill:var(--none);stroke:var(--none)}
 .seat.st-sec text,.seat.st-rada text,.seat.st-fam text,.seat.st-addm text,.seat.st-sel text{fill:var(--on-color)}
 .seat.st-opt text,.seat.st-all text{fill:var(--add-text)}
 .seat.st-none text{fill:var(--none-text)}
 .seat.lead.st-addm circle.body,.seat.lead.st-sec circle.body,.seat.lead.st-rada circle.body,.seat.lead.st-fam circle.body,.seat.lead.st-opt circle.body,.seat.lead.st-all circle.body{stroke:var(--ring);stroke-width:3.5}
-.seat .ring{fill:none;stroke:var(--sel);stroke-width:2;opacity:0}
+.seat .ring{fill:none;stroke:var(--aud);stroke-width:2;opacity:0}
 .seat.st-sel .ring,.seat.st-selm .ring{opacity:1;animation:pulse 1.6s ease-out infinite}
 @keyframes pulse{0%{r:16;opacity:.9}100%{r:26;opacity:0}}
 @media (prefers-reduced-motion:reduce){.seat.st-sel .ring,.seat.st-selm .ring{animation:none;opacity:.6}}
@@ -78,6 +78,7 @@ svg#stage{display:block;width:100%;min-width:720px;height:auto}
 .stage-floor{fill:var(--stage);stroke:var(--stage-edge);stroke-width:2}
 .riser{fill:none;stroke:var(--stage-edge);stroke-width:1;stroke-dasharray:4 4}
 .lbl{font:600 11px var(--f-body);fill:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.lbl{paint-order:stroke;stroke:var(--stage);stroke-width:3px;stroke-linejoin:round}
 .podium{fill:var(--fg);transition:fill .15s}
 .podium-g{cursor:pointer}
 .podium-g:hover .podium{fill:var(--mand)}
@@ -89,6 +90,63 @@ svg#stage{display:block;width:100%;min-width:720px;height:auto}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 6px;font-size:13px;background:var(--surface)}
 .chip i{width:12px;height:12px;border-radius:50%;background:var(--none);display:inline-block}
 .chip.st-rada i{background:var(--mand)}
+/* Nowe zasady: głosuje / jeden z grupy */
+:root{--pick:#F2A23C;--pick-light:#FBD49E;--pick-ink:#B35A00;--pick-band:#FDEBD2}
+.ranote{display:block;font-style:normal;font-size:12px;color:var(--pick-ink);margin-top:2px}
+.seat.st-vote circle.body,.seat.st-rada circle.body{fill:var(--pick);stroke:#fff;stroke-width:2}
+.seat.st-vote text,.seat.st-rada text{fill:#3d1f00}
+.seat.st-optn circle.body,.seat.st-optg circle.body{fill:#fff;stroke:var(--pick-ink);stroke-width:2;stroke-dasharray:3.2 2.4}
+.seat.st-optn text,.seat.st-optg text{fill:var(--pick-ink)}
+.band-badge rect.raopt{fill:#fff;stroke:var(--pick-ink);stroke-width:1.4;stroke-dasharray:3 2}
+.band-badge rect.raopt+text{fill:var(--pick-ink)}
+.gbadge.raopt{background:#fff;color:var(--pick-ink)!important;border:2px dashed var(--pick-ink);box-shadow:none;min-width:56px}
+.dot.optdot{background:#fff;box-shadow:inset 0 0 0 2px var(--pick-ink)}
+.gbadge.opt{background:#fff;color:var(--pick-ink)!important;border:2px dashed var(--pick-ink);box-shadow:none}
+.sw.optn{background:#fff;border:2px dashed var(--pick-ink)}
+.seat.lead.st-vote circle.body,.seat.lead.st-rada circle.body{stroke:#fff;stroke-width:3.5}
+.seat.st-pick circle.body{fill:var(--pick-light);stroke:var(--pick-ink);stroke-width:1.6}
+.seat.lead.st-pick circle.body{stroke:#fff;stroke-width:3}
+.seat.st-pick text{fill:#3d1f00}
+.band-o{fill:none;stroke:var(--pick-ink);stroke-width:44;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.band-i{fill:none;stroke:var(--pick-band);stroke-width:40;stroke-linecap:round;stroke-linejoin:round}
+.band-badge rect{fill:var(--pick-ink);stroke:#fff;stroke-width:1.2}
+.band-badge text{font:700 8.4px var(--f-body);fill:#fff;text-anchor:middle;dominant-baseline:central}
+.sw.pick{background:var(--pick-light);box-shadow:0 0 0 3px var(--pick-band),0 0 0 4.5px var(--pick-ink)}
+.dot.pickdot{background:var(--pick-light);box-shadow:0 0 0 2px var(--pick-band),0 0 0 3px var(--pick-ink)}
+.tally .pk .n{color:var(--pick-ink)}
+.tally1{display:flex;align-items:baseline;gap:8px;margin:14px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.tally1 .n{font-family:var(--f-display);font-size:28px;font-weight:700;color:var(--pick-ink);line-height:1;font-variant-numeric:tabular-nums}
+.tally1 .t{font-size:14px;color:var(--muted)}
+.cblk{margin-top:14px}
+.chead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;padding-bottom:5px;border-bottom:1px solid var(--line)}
+.chead span:last-child{text-transform:none;letter-spacing:0;font-weight:500;font-size:12px}
+.fgrp{margin-top:12px}
+.fhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:700;color:var(--fg);padding:0 2px 2px 10px;border-left:3px solid var(--pick)}
+.fhead span:last-child{font-weight:500;font-size:12px;color:var(--muted)}
+.chint{font-size:12px;color:var(--muted);margin:6px 0 0}
+.clist{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px}
+.clist li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:10px;align-items:start;padding:5px 8px;border-radius:8px}
+.clist li.home{background:#FFF1DE}
+.clist b{display:block;font-size:13.5px;line-height:1.3}
+.clist .d{display:block;font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:1px}
+.clist .hm{font-size:10.5px;font-weight:700;color:var(--pick-ink);text-transform:uppercase;letter-spacing:.05em;margin-left:4px}
+.clist .d b.in{display:inline;font-size:inherit;color:var(--ink,#222)}
+.clist .ranote{font-size:12px}
+.bd{display:flex;align-items:center;justify-content:center;height:22px;border-radius:11px;font-weight:700;font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap;box-sizing:border-box}
+.bd.v{background:var(--pick);color:#3d1f00}
+.bd.p{background:var(--pick-light);color:var(--pick-ink);border:1.5px solid var(--pick-ink)}
+.bd.o,.bd.ro{background:#fff;color:var(--pick-ink);border:1.5px dashed var(--pick-ink)}
+.bd.r{background:#5d6878;color:#fff}
+.rule-desc{font-size:13.5px;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--bg)}
+.glist{list-style:none;margin:8px 0 2px;padding:0;display:grid;gap:8px}
+.glist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:13px}
+.glist li b{display:block;font-size:13.5px}
+.glist li span{color:var(--muted)}
+.glist li span.gbadge{color:#fff}
+.gbadge{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:22px;padding:0 8px;border-radius:11px;background:var(--pick-ink);color:#fff;font-weight:700;font-size:12px;border:2px solid var(--pick-band);box-shadow:0 0 0 1px var(--pick-ink)}
+.gbadge.solid{background:var(--pick);color:#3d1f00!important;box-shadow:none;border-color:transparent}
+.pick-d{background:color-mix(in srgb,var(--pick-band) 45%,transparent);border-radius:10px;padding:8px 10px;border-top:2px solid var(--pick-ink)}
+.ratag.sm{width:auto;height:13px;padding:0 3px;font-size:8px;margin:0 0 0 4px;vertical-align:1px}
 /* Harmonogram */
 .sched{margin-top:16px;padding:16px}
 .sched h2{font-family:var(--f-display);font-size:17px;font-weight:700;margin:0 0 6px}
@@ -112,6 +170,12 @@ svg#stage{display:block;width:100%;min-width:720px;height:auto}
 .dp-day.out{color:color-mix(in srgb,var(--muted) 55%,transparent)}
 .dp-day.we{color:color-mix(in srgb,var(--sel) 75%,var(--fg))}
 .dp-day.out.we{color:color-mix(in srgb,var(--sel) 35%,transparent)}
+.dp-day.off{opacity:.28;cursor:default;text-decoration:none}
+#dpPop .dp-day:not([disabled]){font-weight:700;background:var(--pick-band);color:#3d1f00}
+#dpPop .dp-day:not([disabled]):hover{background:var(--pick-light)}
+#dpPop .dp-day.on{background:var(--pick-ink)!important;color:#fff!important}
+.dp-day.off:hover{background:transparent}
+.step-note{display:block;font-weight:500;font-size:12px;color:var(--pick-ink)}
 .dp-day.today{box-shadow:inset 0 0 0 1.5px var(--mand);font-weight:700}
 .dp-day.on{background:var(--mand);color:#fff;font-weight:700}
 .dp-foot{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
@@ -137,8 +201,8 @@ svg#stage{display:block;width:100%;min-width:720px;height:auto}
 .tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .tl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:10px 0 10px 18px;border-top:1px solid var(--line);position:relative;align-items:baseline}
 .tl li::before{content:"";position:absolute;left:0;top:15px;width:9px;height:9px;border-radius:50%;background:var(--mand)}
-.tl li.rec::before{background:var(--add)}
-.tl li.aud::before{background:var(--sel)}
+.tl li.rec::before{background:var(--pick-light);box-shadow:0 0 0 1.5px var(--pick-ink)}
+.tl li.aud::before{background:var(--aud)}
 .tl .what{font-weight:600;font-size:14px}
 .tl .rule{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
 .tl .when{text-align:right;font-variant-numeric:tabular-nums}
@@ -146,6 +210,70 @@ svg#stage{display:block;width:100%;min-width:720px;height:auto}
 .tl .rel{display:block;font-size:12px;color:var(--muted)}
 .tl .rel.late{color:var(--sel);font-weight:600}
 @media (max-width:520px){.tl li{grid-template-columns:minmax(0,1fr)}.tl .when{text-align:left}}
+/* Harmonogram – nowy układ */
+.sched{margin-top:16px;padding:18px;border:2px solid var(--pick-ink);background:linear-gradient(180deg,color-mix(in srgb,var(--pick-band) 70%,var(--surface)) 0,var(--surface) 160px)}
+.sched-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.sched-ico{width:40px;height:40px;border-radius:10px;background:var(--pick-ink);color:#fff;display:grid;place-items:center;flex:none}
+.sched h2{font-size:20px!important;margin:0!important}
+.sched-sub{margin:2px 0 0;color:var(--muted);font-size:13.5px;max-width:70ch}
+.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.step-wide{grid-column:1/-1}
+@media (max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step-n{width:28px;height:28px;border-radius:50%;background:var(--pick-ink);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.step-t{font-weight:700;font-size:14.5px;margin:3px 0 8px}
+.step-t label{font:inherit;color:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip-btn{font:inherit;font-size:13px;font-weight:600;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 12px;cursor:pointer;line-height:1.2}
+.chip-btn:hover{border-color:var(--pick-ink)}
+.chip-btn[aria-checked="true"]{background:var(--pick);border-color:var(--pick-ink);color:#3d1f00}
+.seg{display:grid;gap:6px}
+.seg-btn{font:inherit;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;padding:8px 12px;cursor:pointer;display:grid;gap:2px}
+.seg-btn b{font-size:13.5px}
+.seg-btn span{font-size:12px;color:var(--muted)}
+.seg-btn:hover{border-color:var(--pick-ink)}
+.seg-btn[aria-checked="true"]{background:var(--pick);border-color:var(--pick-ink)}
+.seg-btn[aria-checked="true"] span{color:#5a3300}
+.dp-big .dp-btn{min-height:50px;font-size:15.5px;border-width:1.5px}
+.dp-big .dp-btn .ph{font-weight:600}
+.early{margin:10px 0 0;padding:10px 12px;border-width:1px}
+.early-row{font-size:13px}
+.btn.sm{font-size:13px;padding:6px 10px;margin-top:8px}
+.sched-empty{margin-top:12px;padding:14px;border:1.5px dashed var(--pick-ink);border-radius:10px;color:var(--pick-ink);font-weight:600;font-size:14px;text-align:center;background:var(--surface)}
+.ktiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+@media (max-width:760px){.ktiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kt{background:var(--surface);border:1.5px solid var(--pick-ink);border-radius:10px;padding:10px;display:grid;gap:2px}
+.kt.late{border-color:var(--sel);background:color-mix(in srgb,var(--sel) 6%,var(--surface))}
+.kl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.kd{font-family:var(--f-display);font-weight:700;font-size:18px;line-height:1.15;color:var(--pick-ink)}
+.kt.late .kd{color:var(--sel)}
+.kw{font-size:12px;color:var(--muted)}
+.cat-line{margin:14px 0 10px!important}
+/* Harmonogram – oś czasu */
+.early-line{margin:10px 2px 0;font-size:13px;color:var(--muted)}
+.early-line b{color:var(--fg)}
+.linkbtn{font:inherit;font-weight:700;font-size:13px;border:0;background:none;color:var(--pick-ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:0 2px}
+.tl2{list-style:none;margin:18px 0 6px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.tl2::before{content:"";position:absolute;left:10%;right:10%;top:9px;height:3px;background:var(--pick-light);border-radius:2px}
+.tl2 li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:0 4px}
+.tl2-dot{width:20px;height:20px;border-radius:50%;background:var(--pick);border:3px solid var(--surface);box-shadow:0 0 0 2px var(--pick-ink);z-index:1;margin-bottom:6px}
+.tl2 li.aud .tl2-dot{background:var(--aud);box-shadow:0 0 0 2px var(--aud)}
+.tl2 li.late .tl2-dot{background:var(--sel);box-shadow:0 0 0 2px var(--sel)}
+.tl2-lab{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);min-height:4.2em;display:flex;align-items:flex-end;justify-content:center;line-height:1.35}
+@media (max-width:700px){.tl2-lab{min-height:0;display:block}}
+.tl2-date{font-family:var(--f-display);font-weight:700;font-size:17px;color:var(--fg);line-height:1.2}
+.tl2 li.late .tl2-date{color:var(--sel)}
+.tl2-sub{font-size:12px;color:var(--muted)}
+.tl2-rec{font-size:11.5px;color:var(--pick-ink);margin-top:2px}
+.tl2-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.tl2-foot .toast{margin:0}
+@media (max-width:700px){
+  .tl2{grid-template-columns:minmax(0,1fr);gap:14px}
+  .tl2::before{left:9px;right:auto;top:10px;bottom:10px;width:3px;height:auto}
+  .tl2 li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;column-gap:12px;align-items:center;text-align:left;padding:0}
+  .tl2-dot{grid-row:1/span 3;margin:0}
+  .tl2-lab{grid-column:2}.tl2-date{grid-column:2;font-size:16px}.tl2-sub{grid-column:2}.tl2-rec{grid-column:2}
+}
 /* Legenda */
 .legend{margin-top:16px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px}
 @media (max-width:760px){.legend{grid-template-columns:minmax(0,1fr)}}
@@ -154,7 +282,7 @@ svg#stage{display:block;width:100%;min-width:720px;height:auto}
 .keys{display:grid;gap:7px;margin:0;padding:0;list-style:none}
 .keys li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
 .sw{width:20px;height:20px;border-radius:50%;border:2px solid transparent;margin-top:1px}
-.sw.sel{background:var(--sel);border-color:var(--fg)} .sw.mand{background:var(--mand)} .sw.add{background:var(--add)} .sw.none{background:var(--none)}
+.sw.sel{background:var(--aud);border-color:var(--fg)} .sw.mand{background:var(--pick)} .sw.add{background:var(--add)} .sw.none{background:var(--none)}
 .sw.lead{background:var(--seat);border:3px solid var(--seat-stroke)}
 .sw.star{background:none;border:0;display:flex;align-items:center;justify-content:center}
 .keys b{font-weight:600}
@@ -172,7 +300,7 @@ svg#stage{display:block;width:100%;min-width:720px;height:auto}
 .tally>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .tally .n{font-family:var(--f-display);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
 .tally .t{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.25}
-.tally .m .n{color:var(--mand)} .tally .o .n{color:var(--add-ink)}
+.tally .m .n{color:var(--pick-ink)} .tally .o .n{color:var(--add-ink)}
 .exc{border:1px solid var(--add-ink);background:color-mix(in srgb,var(--add) 14%,transparent);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:13.5px}
 .warn{border:1px solid var(--sel);background:color-mix(in srgb,var(--sel) 10%,transparent);border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:13px}
 details{border-top:1px solid var(--line);padding:8px 0}
@@ -234,7 +362,7 @@ textarea{min-height:90px;font-family:ui-monospace,Menlo,Consolas,monospace;font-
   <header>
     <div>
       <h1>Komisje przesłuchań NFM</h1>
-      <p class="sub">Kliknij stanowisko na mapie orkiestry, aby wyznaczyć skład komisji obowiązkowej i listę osób uprawnionych do głosowania.</p>
+      <p class="sub">Kliknij stanowisko na mapie orkiestry, aby wyznaczyć skład komisji przesłuchania.</p>
     </div>
     <div class="modes" role="group" aria-label="Tryb pracy" hidden="">
       <button type="button" id="modeAudit" aria-pressed="false">Przesłuchanie</button>
@@ -252,79 +380,87 @@ textarea{min-height:90px;font-family:ui-monospace,Menlo,Consolas,monospace;font-
       </section>
 
       <section class="card sched" id="sched" aria-label="Harmonogram przesłuchania">
-        <h2>Harmonogram przesłuchania</h2>
-        <div class="sched-form">
-          <div class="field"><label for="audDateBtn">Proponowana data przesłuchania</label>
-            <div class="dp" id="dpAud"><input type="hidden" id="audDate">
-              <button type="button" class="dp-btn" id="audDateBtn" aria-haspopup="dialog" aria-expanded="false"><span id="audDateTxt" class="ph">Wybierz datę</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
+        <div class="sched-head">
+          <span class="sched-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span>
+          <div><h2>Harmonogram przesłuchania</h2><p class="sched-sub">Wybierz rodzaj pracy i poniedziałek przesłuchania – terminy wyliczą się same.</p></div>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-b"><div class="step-t">Rodzaj pracy</div><div class="seg" id="workSeg" role="radiogroup" aria-label="Rodzaj pracy"><button type="button" class="seg-btn" role="radio" aria-checked="true" data-work="first"><b>Koncertmistrz, lider, pierwszy głos</b><span>ogłoszenie min. 4 mies. · zaproszenia min. 6 tygodni przed</span></button><button type="button" class="seg-btn" role="radio" aria-checked="false" data-work="other"><b>Pozostałe pozycje w orkiestrze</b><span>ogłoszenie min. 3 mies. · zaproszenia min. 5 tygodni przed</span></button><button type="button" class="seg-btn" role="radio" aria-checked="false" data-work="sub"><b>Zastępstwo</b><span>ogłoszenie min. 2 mies. · zaproszenia min. 3 tygodnie przed</span></button></div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-b"><div class="step-t"><label for="audDateBtn">Data przesłuchania</label><span class="step-note">tylko poniedziałki, od 8 lutego 2027</span></div>
+            <div class="dp dp-big" id="dpAud"><input type="hidden" id="audDate" style="">
+              <button type="button" class="dp-btn" id="audDateBtn" aria-haspopup="dialog" aria-expanded="false"><span id="audDateTxt" class="ph">Wybierz datę</span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
               <div class="dp-pop" id="dpPop" role="dialog" aria-label="Wybierz datę przesłuchania" hidden=""></div>
-            </div></div>
-          <div class="field"><label for="audCat">Rodzaj stanowiska</label><select id="audCat">
-            <option value="auto">Według stanowiska wybranego na mapie</option>
-            <option value="first">Koncertmistrz lub pierwszy głos w dętych, kwintecie i perkusji, harfa</option>
-            <option value="winds">Instrumenty dęte (poza pierwszymi głosami), zastępcy koncertmistrza i wiolonczel</option>
-            <option value="tutti">Muzyk tutti</option>
-          </select></div>
+            </div>
+            <p class="early-line" id="earlyLine">Najwcześniej możliwy termin (przy ogłoszeniu dzisiaj): <b>poniedziałek, 29 marca 2027</b> <button type="button" class="linkbtn" id="useEarliest">Ustaw</button></p>
+          </div></div>
         </div>
-        <div class="early" id="earlyBox">
-          <div class="early-head">Najwcześniejszy możliwy termin przesłuchania</div>
-          <div class="early-row"><span class="early-lbl">Gdyby ogłosić przesłuchanie w dniu:</span>
-            <div class="dp dp-sm" id="dpAnn"><input type="hidden" id="annDate">
-              <button type="button" class="dp-btn" id="annDateBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Data ogłoszenia"><span id="annDateTxt" class="ph">dzisiaj</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
-              <div class="dp-pop" id="dpPopAnn" role="dialog" aria-label="Wybierz datę ogłoszenia" hidden=""></div>
-            </div></div>
-          <div id="earlyOut"><div class="early-res"><span class="k">Najwcześniejsza możliwa data przesłuchania (minimum 3 mies. od ogłoszenia)</span><span class="v main">środa, 24 lutego 2027</span><span class="k">Data przy zalecanym wyprzedzeniu (4 mies.)</span><span class="v">środa, 24 marca 2027</span></div>
-      <div class="row" style="margin-top:8px"><button type="button" class="btn" id="useEarliest">Ustaw najwcześniejszą datę jako datę przesłuchania</button></div></div>
-        </div>
-        <div id="schedOut"><p class="cat-line">Terminy dla kategorii: <b>Instrumenty dęte (poza pierwszymi głosami), zastępcy koncertmistrza i wiolonczel</b> – na podstawie stanowiska: Zastępca koncertmistrza (1) (I skrzypce)</p><p class="hint" style="font-size:13.5px">Wpisz proponowaną datę przesłuchania, a narzędzie wyliczy terminy ogłoszenia, zamknięcia zgłoszeń, wyboru kandydatów i wysłania zaproszeń.</p></div>
+        <div id="schedOut"><div class="warn"><b>Za późno na tę datę.</b> Termin ogłoszenia minął – wybierz późniejszy poniedziałek albo kliknij „Ustaw”, aby wpisać najwcześniejszy możliwy.</div><ol class="tl2">
+     <li class=" late"><span class="tl2-dot"></span><span class="tl2-lab">Ogłoś najpóźniej</span><span class="tl2-date">1 lis 2026</span><span class="tl2-sub">niedziela · minął</span><span class="tl2-rec">zalecane: 1 wrz 2026</span></li>
+     <li class=""><span class="tl2-dot"></span><span class="tl2-lab">Zamknij zgłoszenia</span><span class="tl2-date">1 sty 2027</span><span class="tl2-sub">piątek · za 34 dni</span></li>
+     <li class=""><span class="tl2-dot"></span><span class="tl2-lab">Preselekcja: komisja wybiera do</span><span class="tl2-date">8 sty 2027</span><span class="tl2-sub">piątek · za 41 dni</span></li>
+     <li class=""><span class="tl2-dot"></span><span class="tl2-lab">Wyślij zaproszenia do osób wybranych w preselekcji do</span><span class="tl2-date">18 sty 2027</span><span class="tl2-sub">poniedziałek · za 51 dni</span></li>
+     <li class="aud"><span class="tl2-dot"></span><span class="tl2-lab">Przesłuchanie</span><span class="tl2-date">1 mar 2027</span><span class="tl2-sub">poniedziałek · za 93 dni</span></li>
+   </ol>
+   <div class="tl2-foot"><span>Koncertmistrz, lider, pierwszy głos · Altówka</span><button class="linkbtn" type="button" id="schedCopy">Kopiuj harmonogram</button><span class="toast" id="schedToast"></span></div></div>
       </section>
 
       <section class="card legend" aria-label="Legenda">
         <div>
           <h2>Legenda kolorów</h2>
           <ul class="keys">
-            <li><span class="sw sel"></span><div><b>Stanowisko przesłuchiwane</b><span class="d">Wybrane miejsce (wakat). Nie wchodzi do komisji.</span></div></li>
-            <li><span class="sw mand"></span><div><b>Komisja obowiązkowa</b><span class="d">Cała sekcja + Rada Artystyczna + liderzy grup (+ osoba dodana dla nieparzystego składu).</span></div></li>
-            <li><span class="sw add"></span><div><b>Głos dodatkowy</b><span class="d">Liderzy pozostałych grup, przy przesłuchaniach w dętych także wszyscy muzycy danej grupy (drewno albo blacha), w kwintecie smyczkowym zastępcy koncertmistrza i wiolonczel, a przy pierwszych głosach w dętych i na kotły także oni: mogą przyjść i głosować, udział nieobowiązkowy. Przy przesłuchaniu na koncertmistrza lub zastępcę koncertmistrza: każdy pozostały członek orkiestry.</span></div></li>
-            <li><span class="sw none"></span><div><b>Bez głosu</b><span class="d">Osoba nie jest uprawniona do głosowania w tym przesłuchaniu.</span></div></li>
+            <li><span class="sw sel"></span><div><b>Stanowisko, na które jest przesłuchanie</b><span class="d">Wybrane miejsce (wakat). Nie wchodzi do komisji. Wyjątek: przy przesłuchaniu na harfę harfa głosuje (żółta z czerwoną obwódką).</span></div></li>
+            <li><span class="sw mand"></span><div><b>Komisja – głosuje</b><span class="d">Jeden kolor dla całej komisji. Członek komisji, który bierze udział w przesłuchaniu imiennie, w tym obowiązkowo obecni członkowie Rady Artystycznej.</span></div></li>
+            <li><span class="sw pick"></span><div><b>Jeden z grupy</b><span class="d">Jaśniejszy odcień koloru komisji, miejsca objęte ramką z oznaczeniem „1 z 2” lub „1 z 3”: uprawnione są wszystkie osoby z ramki, ale na przesłuchanie przychodzi <b>dokładnie jedna</b> z nich. Ustalają to między sobą.</span></div></li>
+            <li><span class="ratag" style="width:auto;padding:0 4px;background:#fff;color:var(--pick-ink);border:1.5px dashed var(--pick-ink)">RA +1*</span><div><b>Grupa z członkiem Rady (gwiazdka)</b><span class="d">W grupie, w której siedzi członek Rady Artystycznej z dętych lub perkusji (obecnie waltornie, fagoty, perkusja), członek Rady jest obecny obowiązkowo, a <b>dodatkowo może – ale nie musi – przyjść jeszcze jedna osoba</b> z tej grupy (białe miejsca z przerywaną obwódką w ramce „RA +1*”).</span></div></li>
+            <li><span class="sw optn"></span><div><b>Udział opcjonalny</b><span class="d">Białe miejsce z przerywaną obwódką: osoba może przyjść i głosować, ale nie musi (harfa przy przesłuchaniach do kwintetu, dętych blaszanych, perkusji i kotłów).</span></div></li>
+            <li><span class="sw none"></span><div><b>Nie głosuje</b><span class="d">Osoba nie wchodzi do komisji w tym przesłuchaniu.</span></div></li>
           </ul>
           <h3>Oznaczenia stałe</h3>
           <ul class="keys">
-            <li><span class="sw lead"></span><div><b>Gruba obwódka</b><span class="d">Stanowisko lidera: koncertmistrz, prowadzący, I głos w dętych, tuba, harfa, kotły.</span></div></li>
+            <li><span class="sw lead"></span><div><b>Gruba obwódka</b><span class="d">Stanowisko lidera: koncertmistrz, prowadzący, I głos w dętych, kotły. Tuba należy do sekcji puzonów, a harfa nie jest traktowana jako osobny lider.</span></div></li>
             <li><span class="sw lead" style="border-width:1px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:var(--seat-text)">Fl</span><div><b>Skróty włoskie na mapie</b><span class="d">Vl. I / Vl. II – skrzypce I / II (violino), Vla – altówka, Vc – wiolonczela, Cb – kontrabas, Fl – flet, Picc – flet piccolo (Picc / II fl – piccolo ze zmianą na II flet), Ob – obój, C.ingl – rożek angielski (corno inglese), Cl – klarnet (Es – klarnet Es, b – basowy), Fg – fagot, Cfg – kontrafagot, Cor – waltornia, Tr – trąbka, Trb – puzon (b – basowy), Tb – tuba, Arp – harfa, Timp – kotły, Perc – perkusja. Pod skrótem: głos (I, II, III, II/IV) albo funkcja: K – koncertmistrz, ZK – zastępca koncertmistrza, Pr – prowadzący, ZPr – zastępca prowadzącego, liczba – numer miejsca (w kwintecie liczony od pierwszego pulpitu, łącznie ze stanowiskami liderów i zastępców, np. I skrzypce tutti od 6).</span></div></li>
-            <li><span class="ratag" aria-hidden="true">RA</span><div><b>Znacznik RA</b><span class="d">Członek Rady Artystycznej (manager orkiestry jest pod mapą, poza sceną).</span></div></li>
+            <li><span class="ratag" aria-hidden="true">RA</span><div><b>Znacznik RA</b><span class="d">Członek Rady Artystycznej.</span></div></li>
           </ul>
         </div>
         <div>
           <h2>Zasady działania</h2>
           <ol class="rules">
-            <li><b>Wybór stanowiska.</b> Kliknięcie miejsca na scenie oznacza, że przesłuchanie jest na to stanowisko. Mapa i panel po prawej przeliczają się automatycznie. Kliknięcie Dyrygenta czyści wybór i mapa wraca do stanu bez kolorów.</li>
-            <li><b>Komisja obowiązkowa</b> = cała sekcja danej grupy + Rada Artystyczna + liderzy grup:
-              <div class="grp">smyczki → liderzy wszystkich grup smyczkowych (koncertmistrzowie i prowadzący I i II skrzypiec, altówek, wiolonczel, kontrabasów);<br>
-              dęte drewniane → liderzy fletów, obojów, klarnetów, fagotów;<br>
-              dęte blaszane → liderzy waltorni, trąbek, puzonów i tuby, harfa oraz jeden kotlista – Kotły (1); drugi kotlista – Kotły (2) – i jeden perkusista (pierwsze stanowisko perkusji spoza Rady Artystycznej) mają głos dodatkowy.</div></li>
-            <li><b>Rada Artystyczna</b> (znacznik RA): Koncertmistrz (1), Altówka (3) za smyczki, I fagot (2) za dęte drewniane, I waltornia (2) za dęte blaszane, Perkusja (1), Kontrabas (3) jako inspektor orkiestry oraz manager orkiestry (administracja, poza sceną). Zmiany wprowadza się w trybie „Skład orkiestry”: kliknij miejsce na mapie i wybierz funkcję w Radzie.</li>
-            <li><b>Nieparzysty skład</b>: komisja obowiązkowa musi liczyć nieparzystą liczbę osób. Gdy wychodzi parzysta, narzędzie pokazuje ostrzeżenie i pozwala dodać jedną osobę z prawem głosu przyciskiem „Dodaj do komisji”. Dodana osoba liczy się do komisji obowiązkowej i jest oznaczona ciemną zielenią.</li>
-            <li><b>Zmiana składu orkiestry</b>: w trybie „Skład orkiestry” można dodawać i usuwać stanowiska w każdej sekcji, np. po przesłuchaniach albo przy powiększeniu lub zmniejszeniu sekcji. Mapa i komisje przeliczają się od razu. Skład jest wspólny: zmianę widzą wszyscy użytkownicy na każdym urządzeniu, ale wprowadzać ją mogą tylko osoby z uprawnieniami edycji. Pozostali widzą ten tryb jako podgląd.</li>
-            <li><b>Głos dodatkowy</b>: na każde przesłuchanie może przyjść lider z dowolnej grupy i głosować. Jego udział nie jest obowiązkowy. Przy przesłuchaniu na dowolne stanowisko w dętych – zarówno pierwszy, jak i dalszy głos – głos dodatkowy ma też każdy muzyk tej samej grupy, który nie jest w komisji obowiązkowej: wszystkie dęte drewniane (flety, oboje, klarnety, fagoty) albo wszystkie dęte blaszane (waltornie, trąbki, puzony, tuba). Przy przesłuchaniach do dętych blaszanych w komisji obowiązkowej jest jeden kotlista – Kotły (1), a głos dodatkowy mają drugi kotlista – Kotły (2) – i jeden perkusista. Przy przesłuchaniu na dowolne stanowisko w kwintecie smyczkowym głos dodatkowy mają też zastępca koncertmistrza i zastępca prowadzącego wiolonczel (gdy przesłuchanie jest w ich własnej sekcji, są w komisji obowiązkowej). Przy przesłuchaniach na pierwsze głosy w dętych drewnianych i blaszanych oraz na kotły głos dodatkowy mają również zastępcy koncertmistrza i zastępca prowadzącego wiolonczel.</li>
-            <li><b>Wyjątek – koncertmistrz i zastępca koncertmistrza</b>: przy przesłuchaniu na stanowisko koncertmistrza lub zastępcy koncertmistrza głosuje każdy członek orkiestry, każdy ma jeden pełny głos.</li>
-            <li><b>Harmonogram</b>: pod mapą wpisz proponowaną datę przesłuchania, a narzędzie wyliczy terminy:
-              <div class="grp">koncertmistrz, pierwsze głosy w dętych, kwintecie i perkusji (kotły) oraz harfa → ogłoszenie najpóźniej 4 mies. przed (zalecane 6 mies.), zamknięcie zgłoszeń 2 mies. przed, wybór kandydatów do 2 tyg. po zamknięciu, zaproszenia najpóźniej 6 tyg. przed;<br>
-              dęte poza pierwszymi głosami oraz zastępcy koncertmistrza i wiolonczel → ogłoszenie najpóźniej 3 mies. przed (zalecane 4 mies.), zamknięcie 2 mies. przed, wybór do 2 tyg. po zamknięciu, zaproszenia najpóźniej 5 tyg. przed;<br>
-              muzycy tutti → jak wyżej, ale komisja ma 1 tydzień na wybór kandydatów.</div>
-              Po kliknięciu stanowiska narzędzie pokazuje też najwcześniejszą możliwą datę przesłuchania, gdyby ogłosić je dzisiaj (albo w wybranym dniu), oraz datę przy zalecanym wyprzedzeniu. Wszystkie daty przeliczają się codziennie same.</li>
-            <li><b>Wyjątek – perkusja i kotły</b>: przy przesłuchaniu na kotły lub perkusję komisję obowiązkową tworzą: kotły, cała perkusja, Rada Artystyczna oraz wszyscy liderzy dętych drewnianych i blaszanych (fletów, obojów, klarnetów, fagotów, waltorni, trąbek, puzonów i tuby). Pozostali liderzy mają głos dodatkowy, nieobowiązkowy; przy przesłuchaniu na kotły także zastępcy koncertmistrza i zastępca prowadzącego wiolonczel.</li>
-            <li><b>Wyjątek – harfa</b>: harfa należy do grupy perkusji i kotłów i ma osobne stanowisko lidera. Przy przesłuchaniu na harfę komisję obowiązkową tworzą: harfa, Rada Artystyczna oraz liderzy dętych drewnianych, dętych blaszanych i kotłów (perkusja nie ma lidera). Na mapie harfa jest wtedy ciemnozielona z czerwoną obwódką.</li>
+            <li><b>Wybór stanowiska.</b> Kliknięcie miejsca na scenie oznacza, że przesłuchanie jest na to stanowisko. Mapa i panel komisji przeliczają się automatycznie. Kliknięcie Dyrygenta czyści wybór.</li>
+            <li><b>Jedna komisja.</b> Dla każdego przesłuchania wybierana jest jedna komisja. Liczba jej członków nie musi być nieparzysta.</li>
+            <li><b>Kto głosuje:</b>
+              <div class="grp">
+              <b>Koncertmistrz</b> – głosują wszyscy.<br>
+              <b>Zastępca koncertmistrza, zastępca prowadzącego wiolonczel</b> – głosują wszyscy.<br>
+              <b>Lider w kwintecie</b> – dana sekcja, wszyscy koncertmistrzowie i wszyscy liderzy pozostałych grup kwintetu; po jednej osobie z pierwszych głosów każdej grupy dętych drewnianych i blaszanych; kotły 1 z 2; perkusja 1 z 4; harfa – udział opcjonalny.<br>
+              <b>Tutti w kwintecie</b> – dana sekcja; po jednym liderze z każdej pozostałej grupy kwintetu (koncertmistrzowie i zastępcy koncertmistrza 1 z 5); po jednej osobie z pierwszych głosów każdej grupy dętych drewnianych i blaszanych; kotły 1 z 2; perkusja 1 z 4; harfa – udział opcjonalny.<br>
+              <b>Harfa</b> – harfa; po jednym liderze każdej grupy kwintetu (koncertmistrzowie i zastępcy koncertmistrza 1 z 5); po jednej osobie z pierwszych głosów każdej grupy dętych (waltornie 1 z 3); kotły 1 z 2; perkusja 1 z 4.<br>
+              <b>Dęte drewniane</b> (pierwsze głosy, drugie głosy i instrumenty poboczne, np. piccolo, rożek angielski) – cała sekcja i wszyscy muzycy dętych drewnianych; po jednym liderze każdej grupy kwintetu (koncertmistrzowie i zastępcy koncertmistrza 1 z 5); po jednej osobie z pierwszych głosów każdej grupy dętych blaszanych (waltornie 1 z 3); kotły 1 z 2; perkusja 1 z 4; harfa – udział obowiązkowy.<br>
+              <b>Dęte blaszane</b> (pierwsze głosy, drugie i poboczne głosy, np. puzon basowy, tuba, III waltornia; tuba należy do sekcji puzonów) – cała sekcja i wszyscy muzycy dętych blaszanych; po jednym liderze każdej grupy kwintetu (koncertmistrzowie i zastępcy koncertmistrza 1 z 5); po jednej osobie z pierwszych głosów każdej grupy dętych drewnianych; kotły 1 z 2; perkusja 1 z 4; harfa – udział opcjonalny.<br>
+              <b>Perkusja</b> – cała perkusja i wszyscy kotliści; po jednej osobie z pierwszych głosów każdej grupy dętych drewnianych i blaszanych (waltornie 1 z 3); po jednym liderze każdej grupy kwintetu (koncertmistrzowie i zastępcy koncertmistrza 1 z 5); harfa – udział opcjonalny.<br>
+              <b>Kotły</b> – wszyscy kotliści i cała perkusja; po jednej osobie z pierwszych głosów każdej grupy dętych drewnianych i blaszanych (waltornie 1 z 3); po jednym liderze każdej grupy kwintetu (koncertmistrzowie i zastępcy koncertmistrza 1 z 5); harfa – udział opcjonalny.
+              </div></li>
+            <li><b>„1 z grupy”.</b> Gdy z grupy ma przyjść jedna osoba, a uprawnionych jest dwoje lub troje (np. trzech I waltornistów), na mapie łączy ich ramka z oznaczeniem „1 z 3”. Uprawnieni sami ustalają, kto z nich idzie na dane przesłuchanie. Z perkusji przychodzi jeden z perkusistów („1 z 4”). Tuba nie tworzy osobnej grupy – należy do sekcji puzonów, więc puzony reprezentuje jeden z I puzonistów. Jeśli w grupie jest członek Rady Artystycznej, członek Rady jest obecny obowiązkowo i reprezentuje grupę, a dodatkowo opcjonalnie może przyjść jeszcze jedna osoba z tej grupy (oznaczenie „RA +1*”). Dotyczy to obecnie waltorni, fagotów i perkusji przy przesłuchaniach, na których obecna jest Rada z dętych i perkusji.</li>
+            <li><b>Rada Artystyczna</b> (znacznik RA) – obecność obowiązkowa w każdym przesłuchaniu, minimum troje członków Rady:
+              <div class="grp">przesłuchania do kwintetu smyczkowego → członkowie Rady z sekcji smyczkowej (obecnie: Koncertmistrz (1), Altówka (3), Kontrabas (3));<br>
+              przesłuchania do dętych, perkusji, kotłów i harfy → członkowie Rady z dętych i perkusji (obecnie: I fagot (2), I waltornia (2), Perkusja (1));<br>
+              przy koncertmistrzu i zastępcach głosuje cała orkiestra, w tym cała Rada.</div>
+              Skład Rady zmienia się w trybie „Skład orkiestry”: kliknij miejsce na mapie i wybierz funkcję w Radzie. Rada zawsze ma koncertmistrza oraz przedstawicieli sekcji smyczkowej, dętych drewnianych, dętych blaszanych i perkusji.</li>
+            <li><b>Zmiana składu orkiestry</b>: w trybie „Skład orkiestry” można dodawać i usuwać stanowiska w każdej sekcji. Skład jest wspólny dla wszystkich użytkowników, a zmieniać go mogą tylko osoby z uprawnieniami edycji.</li>
+            <li><b>Harmonogram</b>: pod mapą wybierz rodzaj pracy i datę przesłuchania – narzędzie wyliczy terminy. Przesłuchania odbywają się wyłącznie w poniedziałki, począwszy od 8 lutego 2027 – w kalendarzu można wybrać tylko te dni, a najwcześniejszy możliwy termin to zawsze najbliższy taki poniedziałek. Terminy zależą od rodzaju pracy:
+              <div class="grp">koncertmistrz, lider, pierwszy głos → ogłoszenie najpóźniej 4 mies. przed (zalecane 6), zamknięcie zgłoszeń 2 mies. przed, wybór kandydatów do 2 tyg. po zamknięciu, zaproszenia najpóźniej 6 tyg. przed;<br>
+              pozostałe pozycje w orkiestrze → ogłoszenie najpóźniej 3 mies. przed (zalecane 4), zamknięcie 2 mies. przed, wybór do 2 tyg. po zamknięciu (muzyk tutti w kwintecie: 1 tydz.), zaproszenia najpóźniej 5 tyg. przed;<br>
+              zastępstwo → ogłoszenie najpóźniej 2 mies. przed (zalecane 3), zamknięcie 1 mies. przed, wybór do 1 tyg. po zamknięciu, zaproszenia najpóźniej 3 tyg. przed.</div>
+              Kliknięcie miejsca na mapie samo ustawia rodzaj pracy; można go zmienić ręcznie. Pod datą narzędzie pokazuje najwcześniejszy możliwy poniedziałek przesłuchania przy ogłoszeniu dzisiaj (przycisk „Ustaw” wpisuje go do kalendarza). Wszystkie daty przeliczają się codziennie same.</li>
           </ol>
         </div>
       </section>
     </div>
 
     <aside class="card panel" id="panel" aria-live="polite"></aside>
-<div id="tip" role="tooltip" style="left: 365.85px; top: 658.32px;" hidden=""></div>
+<div id="tip" role="tooltip" hidden="" style="left: 606.32px; top: 514.61px;"></div>
 <div id="mbar" hidden=""></div>
   </div>
-</div><script>window.__NFM_PUBLIC__={"cfg":{"counts":{"vn1":[3,2,14],"vn2":[2,12],"vla":[2,12],"vc":[2,1,10],"cb":[2,6],"fl":[2,1,1],"ob":[2,1,1],"cl":[2,1,1],"fg":[2,1,1],"hn":[3,2,2],"tp":[2,3],"tb":[2,1,1],"tu":[1],"hp":[1],"perc":[4],"timp":[2]},"rada":{"cm":"vn1-0-1","str":"vla-1-1","wood":"fg-0-2","brass":"hn-0-2","perc":"perc-0-1","insp":"cb-1-1"}},"date":"24.11.2026"};</script><script>
+</div><script>window.__NFM_PUBLIC__={"cfg":{"counts":{"vn1":[3,2,14],"vn2":[2,12],"vla":[2,12],"vc":[2,1,10],"cb":[2,6],"fl":[2,1,1],"ob":[2,1,1],"cl":[2,1,1],"fg":[2,1,1],"hn":[3,2,2],"tp":[2,3],"tb":[2,1,1],"tu":[1],"hp":[1],"perc":[4],"timp":[2]},"rada":{"cm":"vn1-0-1","str":"vla-1-1","wood":"fg-0-2","brass":"hn-0-2","perc":"perc-0-1","insp":"cb-1-1"}},"date":"28.11.2026"};</script><script>
 (function(){
 const NS="http://www.w3.org/2000/svg";
 const FAM_NAMES={perc:"perkusja i kotły (wyjątek)",harp:"harfa (wyjątek)",str:"smyczki",wood:"dęte drewniane",brass:"dęte blaszane, perkusja, kotły i harfa"};
@@ -344,8 +480,8 @@ const SECTIONS=[
  {id:"hn",name:"Waltornie",fam:"brass",roles:[{c:"I",r:"I waltornia",f:"Waltornia – lider (I waltornia)",n:3,lead:1},{c:"III",r:"III waltornia",f:"III waltornia",n:2},{c:"II/IV",r:"II/IV waltornia",f:"II/IV waltornia",n:2}]},
  {id:"tp",name:"Trąbki",fam:"brass",roles:[{c:"I",r:"I trąbka",f:"Trąbka – lider (I trąbka)",n:2,lead:1},{c:"II",r:"II trąbka",f:"II trąbka",n:3}]},
  {id:"tb",name:"Puzony",fam:"brass",roles:[{c:"I",r:"I puzon",f:"Puzon – lider (I puzon)",n:2,lead:1},{c:"II",r:"II puzon",f:"II puzon",n:1},{c:"Pzb",r:"Puzon basowy",f:"Puzon basowy",n:1}]},
- {id:"tu",name:"Tuba",fam:"brass",roles:[{c:"Tb",r:"Tuba",f:"Tuba – lider",n:1,lead:1}]},
- {id:"hp",name:"Harfa",fam:"brass",roles:[{c:"Hf",r:"Harfa",f:"Harfa – lider",n:1,lead:1}]},
+ {id:"tu",name:"Tuba",fam:"brass",roles:[{c:"Tb",r:"Tuba",f:"Tuba (w sekcji puzonów)",n:1}]},
+ {id:"hp",name:"Harfa",fam:"brass",roles:[{c:"Hf",r:"Harfa",f:"Harfa",n:1}]},
  {id:"perc",name:"Perkusja",fam:"brass",roles:[{c:"#",r:"Perkusja",f:"Perkusja",n:4}]},
  {id:"timp",name:"Kotły",fam:"brass",roles:[{c:"Kt",r:"Kotły",f:"Kotły – lider",n:2,lead:1}]}
 ];
@@ -473,7 +609,9 @@ function drawStage(){
   el("path",{class:"stage-floor",d:"M40,622 L40,300 Q40,40 500,40 Q960,40 960,300 L960,622 Z"},svg);
   el("path",{class:"riser",d:"M300,329 A700,700 0 0 1 700,329"},svg);
   el("path",{class:"riser",d:"M140,294 A792,792 0 0 1 860,294"},svg);
+  el("g",{id:"bands"},svg);
   LABELS.forEach(([t,x,y,anc])=>{const e=el("text",{class:"lbl",x,y,"text-anchor":anc},svg);e.textContent=t;});
+  el("g",{id:"badges"},svg);
   const pg=el("g",{class:"podium-g",tabindex:"0",role:"button","aria-label":"Dyrygent – wyczyść wybór stanowiska"},svg);
   el("circle",{class:"podium",cx:C.x,cy:C.y,r:24},pg);
   const pt=el("text",{class:"podium-t",x:C.x,y:C.y},pg);pt.textContent="Dyrygent";
@@ -503,29 +641,85 @@ function drawStage(){
 /* Stan */
 let mode="audit", selected=null, editing=null;
 const added=new Set();
-
-function compute(selId){
-  const sel=byId[selId],fam=sel.sec==="hp"?"harp":(sel.sec==="perc"||sel.sec==="timp")?"perc":famOf(sel.sec),cmEx=sel.cm||(sel.sec==="vn1"&&sel.rc==="ZK"),st={};
-  const radaIds=new Set(Object.values(cfg.rada).filter(Boolean));
-  const WOOD=["fl","ob","cl","fg"],BRASS=["hn","tp","tb","tu"];
-  const windFam=WOOD.includes(sel.sec)?WOOD:BRASS.includes(sel.sec)?BRASS:null;
-  const brassAud=BRASS.includes(sel.sec);const timpMand=(seats.find(x=>x.sec==="timp")||{}).id;const percOpt=(seats.find(x=>x.sec==="perc"&&!radaIds.has(x.id))||{}).id;
-  seats.forEach(s=>{let v;
-    if(s.id===selId)v=fam==="harp"?"selm":"sel";
-    else if(s.sec===sel.sec||(fam==="perc"&&(s.sec==="perc"||s.sec==="timp")))v="sec";
-    else if(radaIds.has(s.id))v="rada";
-    else if(s.lead&&(fam==="perc"?["fl","ob","cl","fg","hn","tp","tb","tu"].includes(s.sec):fam==="harp"?["wood","brass"].includes(famOf(s.sec)):famOf(s.sec)===fam)&&!(brassAud&&s.sec==="timp"&&s.id!==timpMand))v="fam";
-    else if(added.has(s.id))v="addm";
-    else if(windFam&&windFam.includes(s.sec))v="opt";
-    else if(brassAud&&(s.sec==="timp"||s.id===percOpt))v="opt";
-    else if(!cmEx&&isDep(s)&&(fam==="str"||(windFam&&sel.lead)||sel.sec==="timp"))v="opt";
-    else if(cmEx)v="all";
-    else if(s.lead)v="opt";
-    else v="none";
-    st[s.id]=v;});
-  return {sel,fam,cmEx,st,windFam};
+const QUINT=["vn1","vn2","vla","vc","cb"],WOOD=["fl","ob","cl","fg"],BRASS=["hn","tp","tb","tu"];
+const PICK_NAME={vn1:"I skrzypce – koncertmistrzowie i zastępcy",vn2:"II skrzypce – liderzy",vla:"Altówki – liderzy",vc:"Wiolonczele – liderzy",cb:"Kontrabasy – liderzy",
+  fl:"Flety – I głos",ob:"Oboje – I głos",cl:"Klarnety – I głos",fg:"Fagoty – I głos",hn:"Waltornie – I głos",tp:"Trąbki – I głos",tb:"Puzony – I głos",tu:"Tuba",timp:"Kotły – jeden z kotlistów",perc:"Perkusja – jeden z perkusistów",hp:"Harfa"};
+/* Zasady: kto głosuje (vote), czyi liderzy głosują wszyscy (voteLead), z których grup przychodzi 1 osoba (picks), która część Rady ma obowiązek obecności */
+function ruleOf(sel){
+  const s=sel.sec,others=a=>a.filter(x=>x!==s);
+  if(sel.cm)return {kind:"all",title:"Koncertmistrz – głosuje cała orkiestra",ra:"str"};
+  if(isDep(sel))return {kind:"all",title:`${sel.sec==="vc"?"Zastępca prowadzącego wiolonczel":"Zastępca koncertmistrza"} – głosuje cała orkiestra`,ra:"str"};
+  if(QUINT.includes(s)&&sel.lead)return {kind:"qlead",title:"Lider w kwintecie",vote:[s],voteLead:others(QUINT),picks:[...WOOD,...BRASS,"timp","perc"],opt:["hp"],ra:"str",
+    desc:"Głosuje cała sekcja, wszyscy koncertmistrzowie i wszyscy liderzy pozostałych grup kwintetu. Z każdej grupy dętych przychodzi po jednej osobie z pierwszych głosów, a także jeden kotlista i jeden perkusista. Harfa może wziąć udział (udział opcjonalny)."};
+  if(QUINT.includes(s))return {kind:"qtutti",title:"Muzyk tutti w kwintecie",vote:[s],voteLead:[],picks:[...others(QUINT),...WOOD,...BRASS,"timp","perc"],opt:["hp"],ra:"str",
+    desc:"Głosuje cała sekcja. Z każdej pozostałej grupy kwintetu przychodzi jeden lider (w I skrzypcach koncertmistrz lub zastępca koncertmistrza), a z każdej grupy dętych – po jednej osobie z pierwszych głosów; do tego jeden kotlista i jeden perkusista. Harfa może wziąć udział (udział opcjonalny)."};
+  if(s==="hp")return {kind:"harp",title:"Harfa",vote:[],voteLead:[],picks:[...QUINT,...WOOD,...BRASS,"timp","perc"],ra:"wind",
+    desc:"Głosuje harfa oraz po jednej osobie: jeden lider z każdej grupy kwintetu i jeden z pierwszych głosów każdej grupy dętych, jeden kotlista i jeden perkusista."};
+  if(WOOD.includes(s))return {kind:"wood",title:sel.lead?"Dęte drewniane – pierwszy głos":"Dęte drewniane – drugi głos lub instrument poboczny",vote:[...WOOD,"hp"],voteLead:[],picks:[...QUINT,...BRASS,"timp","perc"],ra:"wind",
+    desc:"Głosuje cała sekcja i wszyscy muzycy dętych drewnianych. Z każdej grupy kwintetu przychodzi jeden lider (w I skrzypcach koncertmistrz lub zastępca koncertmistrza), a z każdej grupy dętych blaszanych jedna osoba z pierwszych głosów, jeden kotlista i jeden perkusista. Harfa – udział obowiązkowy."};
+  if(BRASS.includes(s))return {kind:"brass",title:sel.lead?"Dęte blaszane – pierwszy głos":"Dęte blaszane – drugi lub poboczny głos",vote:BRASS,voteLead:[],picks:[...QUINT,...WOOD,"timp","perc"],opt:["hp"],ra:"wind",
+    desc:"Głosuje cała sekcja i wszyscy muzycy dętych blaszanych. Z każdej grupy kwintetu przychodzi jeden lider (w I skrzypcach koncertmistrz lub zastępca koncertmistrza), a z każdej grupy dętych drewnianych jedna osoba z pierwszych głosów, jeden kotlista i jeden perkusista. Harfa może wziąć udział (udział opcjonalny)."};
+  if(s==="perc")return {kind:"perc",title:"Perkusja",vote:["perc","timp"],voteLead:[],picks:[...WOOD,...BRASS,...QUINT],opt:["hp"],ra:"wind",
+    desc:"Głosuje cała perkusja i wszyscy kotliści. Z każdej grupy dętych drewnianych i blaszanych przychodzi jedna osoba z pierwszych głosów, a z każdej grupy kwintetu – jeden lider (w I skrzypcach koncertmistrz lub zastępca koncertmistrza). Harfa może wziąć udział (udział opcjonalny)."};
+  return {kind:"timp",title:"Kotły",vote:["timp","perc"],voteLead:[],picks:[...WOOD,...BRASS,...QUINT],opt:["hp"],ra:"wind",
+    desc:"Głosują wszyscy kotliści i cała perkusja. Z każdej grupy dętych drewnianych i blaszanych przychodzi jedna osoba z pierwszych głosów, a z każdej grupy kwintetu – jeden lider (w I skrzypcach koncertmistrz lub zastępca koncertmistrza). Harfa może wziąć udział (udział opcjonalny)."};
 }
-const ST_TXT={sel:"przesłuchiwane stanowisko",selm:"przesłuchiwane stanowisko · harfa w komisji obowiązkowej",sec:"komisja obowiązkowa (sekcja)",rada:"komisja obowiązkowa (Rada Artystyczna)",fam:"komisja obowiązkowa (lider grupy)",addm:"komisja obowiązkowa (dodany do nieparzystego składu)",opt:"głos dodatkowy, nieobowiązkowy",all:"głos dodatkowy (wyjątek: koncertmistrz / zastępca koncertmistrza)",none:"bez głosu"};
+const raGroupOf=s=>QUINT.includes(s.sec)?"str":"wind";
+function compute(selId){
+  const sel=byId[selId],rule=ruleOf(sel),st={};
+  const raSeats=RADA_SLOTS.map(sl=>({sl,s:byId[cfg.rada[sl.k]]})).filter(x=>x.s);
+  const raMand=new Set(raSeats.filter(x=>rule.kind==="all"||raGroupOf(x.s)===rule.ra).map(x=>x.s.id));
+  const groups=[];
+  seats.forEach(s=>{
+    if(s.id===selId){st[s.id]=sel.sec==="hp"?"selm":"sel";return;}
+    if(rule.kind==="all"){st[s.id]=raMand.has(s.id)?"rada":"vote";return;}
+    if(raMand.has(s.id)){st[s.id]="rada";return;}
+    if(rule.vote.includes(s.sec)||(s.lead&&rule.voteLead.includes(s.sec))){st[s.id]="vote";return;}
+    if(rule.opt&&rule.opt.includes(s.sec)){st[s.id]="optn";return;}
+    st[s.id]="none";});
+  if(rule.kind!=="all"){
+    rule.picks.forEach(sec=>{
+      if(rule.vote.includes(sec))return;
+      const mem=seats.filter(s=>s.sec===sec&&(sec==="perc"||s.lead||(sec==="vn1"&&s.rc==="ZK"))&&s.id!==selId);if(!mem.length)return;
+      const ra=mem.find(s=>st[s.id]==="rada"&&raGroupOf(s)==="wind")||null;
+      if(mem.length===1){if(!ra)st[mem[0].id]="vote";groups.push({sec,name:PICK_NAME[sec],mem,single:true});return;}
+      mem.forEach(s=>{if(st[s.id]!=="rada")st[s.id]=ra?"optg":"pick";});groups.push({sec,name:PICK_NAME[sec],mem,ra});});
+  }
+  const inOpen=new Set(groups.filter(g=>!g.single).flatMap(g=>g.mem.map(s=>s.id)));
+  const voteN=seats.filter(s=>st[s.id]==="vote").length,raN=seats.filter(s=>st[s.id]==="rada"&&!inOpen.has(s.id)).length,openG=groups.filter(g=>!g.single).length;
+  const total=voteN+raN+openG+(sel.sec==="hp"?1:0);const optL=seats.filter(s=>st[s.id]==="optn");
+  return {sel,rule,st,groups,raSeats,raMand,voteN,raN,openG,total,optL};
+}
+const ST_TXT={sel:"stanowisko, na które jest przesłuchanie",selm:"stanowisko, na które jest przesłuchanie · harfa głosuje",vote:"głosuje (członek komisji)",rada:"Rada Artystyczna – obecność obowiązkowa, głosuje",pick:"jedna osoba z tej grupy – ustalcie między sobą, kto przychodzi",optn:"udział opcjonalny – może przyjść i głosować",optg:"* opcjonalnie – członek Rady z tej grupy jest obecny; może przyjść jeszcze jedna osoba z grupy",none:"nie głosuje"};
+
+const bandsG=()=>svg.querySelector("#bands");
+function drawBands(res){
+  const g=bandsG();if(!g)return;g.innerHTML="";const badges=svg.querySelector("#badges");badges.innerHTML="";if(!res||mode!=="audit")return;
+  const lblBoxes=[...svg.querySelectorAll("text.lbl")].map(t=>{try{const b=t.getBBox();return [b.x-3,b.y-2,b.x+b.width+3,b.y+b.height+2];}catch(e){return null;}}).filter(Boolean);
+  const placed=[];const ov=(A,B)=>Math.max(0,Math.min(A[2],B[2])-Math.max(A[0],B[0]))*Math.max(0,Math.min(A[3],B[3])-Math.max(A[1],B[1]));
+  res.groups.filter(gr=>!gr.cov&&!gr.single).forEach(gr=>{
+    let pts=gr.mem.map(s=>[s.x,s.y]);
+    if(pts.length>2&&pts.length<6){const perm=a=>a.length<=1?[a]:a.flatMap((x,i)=>perm([...a.slice(0,i),...a.slice(i+1)]).map(r=>[x,...r]));
+      const len=o=>o.reduce((t,p,i)=>i?t+Math.hypot(p[0]-o[i-1][0],p[1]-o[i-1][1]):0,0);pts=perm(pts).reduce((b,o)=>len(o)<len(b)?o:b);}
+    const d="M"+pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" L")+(pts.length===1?" l0.1,0":"");
+    el("path",{d,class:"band-o"},g);el("path",{d,class:"band-i"},g);
+    const mx=pts.reduce((a,p)=>a+p[0],0)/pts.length,my=pts.reduce((a,p)=>a+p[1],0)/pts.length;
+    const a=pts[0],z=pts[pts.length-1];let ux=z[0]-a[0],uy=z[1]-a[1];const ul=Math.hypot(ux,uy)||1;ux/=ul;uy/=ul;
+    let nx=-uy,ny=ux;if(nx*(mx-C.x)+ny*(my-C.y)<0){nx=-nx;ny=-ny;}
+    const ext=Math.max(...pts.map(p=>(p[0]-mx)*nx+(p[1]-my)*ny));
+    const cands=[[mx+nx*(ext+21),my+ny*(ext+21),0],[mx-nx*(ext+21),my-ny*(ext+21),2],[a[0]-ux*34,a[1]-uy*34,1],[z[0]+ux*34,z[1]+uy*34,1],
+      [mx+nx*(ext+32),my+ny*(ext+32),3],[a[0]-ux*30+nx*16,a[1]-uy*30+ny*16,2],[z[0]+ux*30+nx*16,z[1]+uy*30+ny*16,2]];
+    let best=null;
+    cands.forEach(([cx,cy,pref])=>{const hw=gr.ra?21:14;const box=[cx-hw,cy-7.5,cx+hw,cy+7.5];let sc=pref*8;
+      lblBoxes.forEach(L=>sc+=ov(box,L)*6);placed.forEach(P=>sc+=ov(box,P)*10);
+      seats.forEach(s=>{if(gr.mem.includes(s))return;sc+=ov(box,[s.x-15,s.y-15,s.x+15,s.y+15])*2;});
+      if(cy<45||cx<40||cx>960)sc+=5000;
+      if(!best||sc<best.sc)best={cx,cy,sc,box};});
+    placed.push(best.box);
+    const bg=el("g",{class:"band-badge",transform:`translate(${best.cx.toFixed(1)},${best.cy.toFixed(1)})`},badges);
+    const lbl=gr.ra?"RA +1*":`1 z ${pts.length}`;const bw=gr.ra?40:26;el("rect",{x:-bw/2,y:-6.5,width:bw,height:13,rx:6.5,class:gr.ra?"raopt":""},bg);const t=el("text",{x:0,y:0.6},bg);t.textContent=lbl;
+  });
+}
 
 function paint(res){
   seats.forEach(s=>{
@@ -534,13 +728,13 @@ function paint(res){
     if(mode==="edit"&&editing===s.id)g.classList.add("editing");
     const slot=radaSlotOf(s.id);
     g.querySelector(".star").style.display=slot?"":"none";
-    const stTxt=res&&mode==="audit"?ST_TXT[res.st[s.id]]:"";
+    let stTxt=res&&mode==="audit"?ST_TXT[res.st[s.id]]:"";
+    if(res&&mode==="audit"&&res.st[s.id]==="none"&&res.groups.some(gr=>gr.cov&&gr.mem.includes(s)))stTxt="nie głosuje – grupę reprezentuje członek Rady Artystycznej";
     g.setAttribute("aria-label",`${s.full}${s.num?" ("+s.num+")":""} – ${s.secName}${slot?" · Rada Artystyczna":""}${stTxt?" · "+stTxt:""}`);
     s.stTxt=stTxt;s.slot=slot;
   });
-  const off=document.getElementById("offstage");
-  const cls=res&&mode==="audit"?"st-rada":"";
-  off.innerHTML=`<span class="cap">Poza sceną (Rada Artystyczna):</span>`+OFF.map(o=>`<span class="chip ${cls}"><i></i>${esc(o.role)}</span>`).join("");
+  drawBands(res);
+  document.getElementById("offstage").innerHTML="";
 }
 
 const tip=document.getElementById("tip");
@@ -553,83 +747,100 @@ function showTip(s,x,y){
 function hideTip(){tip.hidden=true;}
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 
-function group(list){const m=new Map();list.forEach(s=>{if(!m.has(s.secName))m.set(s.secName,[]);m.get(s.secName).push(s);});return m;}
-function plist(list,showSec,addable){if(!list.length)return `<p class="empty" style="margin:6px 0">Brak osób.</p>`;
-  const li=s=>`<li><span>${esc(roleLabel(s))}</span>${addable?`<button type="button" class="mini" data-add="${s.id}">${added.has(s.id)?"Usuń z komisji":"Dodaj do komisji"}</button>`:""}</li>`;
-  if(!showSec)return `<ul class="plist">${list.map(li).join("")}</ul>`;
-  let h="";group(list).forEach((arr,name)=>{h+=`<div class="subhead">${esc(name)}</div><ul class="plist">${arr.map(li).join("")}</ul>`;});return h;}
+const wf=s=>s.role===s.secName?s.role:`${s.role} – ${s.secName}`;
+const listSec=s=>(s.sec==="tb"||s.sec==="tu")?"Puzony i tuba":s.secName;
+const rlab=s=>s.role;
+function rcol(arr,ra){const m=new Map();arr.forEach(s=>{const k=s.role+(ra&&radaSlotOf(s.id)?"|RA":"");m.set(k,(m.get(k)||0)+1);});return [...m].map(([k,n])=>({r:k.split("|")[0],ra:k.endsWith("|RA"),n}));}
+const rjoin=(arr,sep)=>rcol(arr).map(x=>x.n>1?`${x.r} ×${x.n}`:x.r).join(sep);
+function group(list){const m=new Map();list.forEach(s=>{const k=listSec(s);if(!m.has(k))m.set(k,[]);m.get(k).push(s);});return m;}
+function plist(list){if(!list.length)return `<p class="empty" style="margin:6px 0">Brak osób.</p>`;
+  let h="";group(list).forEach((arr,name)=>{h+=`<div class="subhead">${esc(name)} · ${arr.length}</div><ul class="plist">${rcol(arr,1).map(x=>`<li><span>${esc(x.r)}${x.n>1?" ×"+x.n:""}${x.ra?' <span class="ratag sm">RA</span>':""}</span></li>`).join("")}</ul>`;});return h;}
+
+const cfam=sec=>QUINT.includes(sec)?"q":WOOD.includes(sec)?"w":BRASS.includes(sec)?"b":(sec==="perc"||sec==="timp")?"p":"h";
+const FAM_ORDER={b:["b","w","q","p","h"],w:["w","b","q","p","h"],q:["q","w","b","p","h"],p:["p","w","b","q","h"],h:["h","w","b","q","p"]};
+const SEC_IDX=sec=>SECTIONS.findIndex(x=>x.id===sec);
+const GEN={"Koncertmistrz":"koncertmistrzów","I flet":"pierwszych flecistów","I obój":"pierwszych oboistów","I klarnet":"pierwszych klarnecistów","I fagot":"pierwszych fagocistów","I waltornia":"pierwszych waltornistów","I trąbka":"pierwszych trębaczy","I puzon":"pierwszych puzonistów","Perkusja":"perkusistów","Kotły":"kotlistów"};
+const lc=r=>/^[IVX]+[\s\/]/.test(r)?r:r.charAt(0).toLowerCase()+r.slice(1);
+const rl=s=>({Perkusja:"perkusista",Kotły:"kotlista",Harfa:"harfa"})[s.role]||lc(s.role);
+const rjl=(arr,sep)=>rcol(arr).map(x=>{const r=lc(x.r);return x.n>1?`${r} ×${x.n}`:r;}).join(sep);
+function genN(arr){const r=[...new Set(arr.map(s=>s.role))],n=arr.length;
+  if(r.length===2&&r.includes("Koncertmistrz")&&r.includes("Zastępca koncertmistrza")){const k=arr.filter(s=>s.role==="Koncertmistrz").length,z=n-k;return `${k} ${k===1?"koncertmistrza":"koncertmistrzów"} i ${z} ${z===1?"zastępcy":"zastępców"}`;}
+  if(r.length===1){const x=r[0];if(GEN[x])return `${n} ${GEN[x]}`;if(x.startsWith("Prowadzący"))return `${n} ${x.replace("Prowadzący","prowadzących")}`;}
+  return `${n} osób: ${rjl(arr,", ")}`;}
+function rolesHTML(arr){const m=new Map();arr.forEach(s=>{const o=m.get(s.role)||{r:s.role,n:0,ra:false};o.n++;if(radaSlotOf(s.id))o.ra=true;m.set(s.role,o);});return [...m.values()].map(x=>`${esc(lc(x.r))}${x.n>1?" ×"+x.n:""}${x.ra?' <span class="ratag sm">RA</span>':""}`).join(", ");}
+function commList(res,voteL,raList){
+  const {sel,rule,groups,optL,total}=res;const all=rule.kind==="all";const C=[];
+  const home=listSec(sel);const rows=[];
+  const vg=[...group(voteL)];
+  if(sel.sec==="hp"&&!vg.some(([n])=>n===home))vg.push([home,[]]);
+  vg.forEach(([name,arr])=>{const isH=name===home;const sec=arr[0]?arr[0].sec:sel.sec;
+    if(isH&&sel.sec==="hp"){rows.push({sec,cnt:1,home:1,name,badge:"1 os.",cls:"v",html:"Głosuje harfa (osoba na stanowisku)",txt:"głosuje harfa (osoba na stanowisku) – 1 os."});return;}
+    const whole=seats.filter(s=>listSec(s)===name&&s.id!==sel.id).length===arr.length;const lab=arr.length===1?"Głosuje":whole?"Głosują wszyscy":"Głosują";
+    rows.push({sec,cnt:arr.length,home:isH,name,badge:`${arr.length} os.`,cls:"v",html:`${lab}: ${rolesHTML(arr)}`,txt:`${lab.toLowerCase()} (${arr.length} os.): ${rjl(arr,", ")}`});});
+  groups.forEach(g=>{const name=g.mem[0].secName,sec=g.sec,n=g.mem.length;
+    if(g.single){rows.push({sec,cnt:1,name,badge:"1 os.",cls:"v",html:`Głosuje: ${esc(rl(g.mem[0]))}`,txt:`głosuje (1 os.): ${rl(g.mem[0])}`});return;}
+    if(g.cov){rows.push({sec,cnt:1,name,badge:"RA",cls:"r",html:`Grupę reprezentuje członek Rady: ${esc(rl(g.cov))}`,txt:"grupę reprezentuje członek Rady – "+rl(g.cov)});return;}
+    if(g.ra){const rest=g.mem.filter(x=>x!==g.ra);const opt=rest.length===1?`jeszcze 1 osoba: ${rl(rest[0])}`:`jeszcze 1 osoba spośród pozostałych ${genN(rest)}`;
+      rows.push({sec,cnt:1,name,badge:"RA +1*",cls:"ro",html:`Obowiązkowo: <b class="in">${esc(rl(g.ra))}</b> <span class="ratag sm">RA</span><em class="ranote">* Opcjonalnie może przyjść ${esc(opt)}</em>`,txt:`obowiązkowo ${rl(g.ra)} (Rada); * opcjonalnie może przyjść ${opt}`});return;}
+    rows.push({sec,cnt:1,name,badge:`1 z ${n}`,cls:"p",html:`Przychodzi <b class="in">tylko 1 osoba</b> spośród ${esc(genN(g.mem))}`,txt:`przychodzi tylko 1 osoba spośród ${genN(g.mem)}`});});
+  optL.forEach(s=>rows.push({sec:s.sec,cnt:0,name:listSec(s),badge:"opcj.",cls:"o",html:`${esc(rlab(s))} – może przyjść i głosować, nie musi`,txt:`${rlab(s)} – może przyjść i głosować, nie musi (opcjonalnie)`}));
+  const ord=FAM_ORDER[cfam(sel.sec)];
+  const key=r=>[r.home?0:1,ord.indexOf(cfam(r.sec)),r.sec===sel.sec?0:1,SEC_IDX(r.sec)];
+  rows.sort((x,y)=>{const a=key(x),b=key(y);for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0;});
+  C.push({key:"v",title:all?"Skład komisji – głosuje cała orkiestra":"Skład komisji",sub:`${total} os.`,hint:all?"":"„4 os.” – tyle osób z sekcji głosuje · „1 z 3” – z tej grupy przychodzi tylko jedna osoba (ustalają między sobą, kto) · „opcj.” – może przyjść, nie musi.",rows});
+  const rr=raList.map(x=>({name:wf(x.s),badge:"RA",cls:"r",html:`${esc(x.sl.label)}${x.s.id===sel.id?" · stanowisko, na które jest przesłuchanie":""}`,txt:`${x.sl.label}${x.s.id===sel.id?" [stanowisko, na które jest przesłuchanie]":""}`}));
+  C.push({key:"r",title:"Rada Artystyczna – obecność obowiązkowa",sub:`${raList.filter(x=>x.s.id!==sel.id).length} os.`,hint:"Członkowie Rady głosują i są już wliczeni w skład powyżej.",rows:rr.length?rr:[{name:"Brak członków Rady dla tej grupy",badge:"–",cls:"r",html:"",txt:""}]});
+  return C;
+}
+const FAM_NAME={b:"Dęte blaszane",w:"Dęte drewniane",q:"Sekcje smyczkowe",p:"Perkusja i kotły",h:"Harfa"};
+function famSplit(rows){const out=[];rows.forEach(r=>{const f=r.sec?cfam(r.sec):null;const last=out[out.length-1];if(!last||last.f!==f)out.push({f,rows:[r]});else last.rows.push(r);});return out;}
+const rowHTML=r=>`<li${r.home?' class="home"':""}><span class="bd ${r.cls}">${esc(r.badge)}</span><div><b>${esc(r.name)}${r.home?' <span class="hm">sekcja, do której jest przesłuchanie</span>':""}</b>${r.html?`<span class="d">${r.html}</span>`:""}</div></li>`;
+function listHTML(C){return C.map(b=>`<div class="cblk cb-${b.key}"><div class="chead"><span>${esc(b.title)}</span><span>${esc(b.sub||"")}</span></div>${b.hint?`<p class="chint">${esc(b.hint)}</p>`:""}${b.key==="v"?famSplit(b.rows).map(g=>`<div class="fgrp"><div class="fhead"><span>${esc(FAM_NAME[g.f]||"")}</span>${g.rows.reduce((s,r)=>s+(r.cnt||0),0)?`<span>${g.rows.reduce((s,r)=>s+(r.cnt||0),0)} os.</span>`:`<span>opcjonalnie</span>`}</div><ul class="clist">${g.rows.map(rowHTML).join("")}</ul></div>`).join(""):`<ul class="clist">${b.rows.map(rowHTML).join("")}</ul>`}</div>`).join("");}
 
 function render(){if(mode==="audit")renderAudit();else renderEdit();renderSched();}
 
 function renderAudit(){
   const p=document.getElementById("panel");p.classList.remove("ro-mode");
-  if(!selected){setBar(null);paint(null);p.innerHTML=`<div class="eyebrow">Przesłuchanie</div><div class="target">Wybierz stanowisko</div><p class="hint" style="font-size:14px;margin-top:8px">Kliknij miejsce na mapie orkiestry, na które odbywa się przesłuchanie. Mapa pokoloruje skład komisji obowiązkowej i osoby z głosem dodatkowym, a tutaj pojawi się pełna lista.</p><p class="hint" style="font-size:14px">Kliknięcie <b>Dyrygenta</b> czyści wybór i przywraca mapę bez kolorów.</p>`;return;}
+  if(!selected){setBar(null);paint(null);p.innerHTML=`<div class="eyebrow">Przesłuchanie</div><div class="target">Wybierz stanowisko</div><p class="hint" style="font-size:14px;margin-top:8px">Kliknij miejsce na mapie orkiestry, na które odbywa się przesłuchanie. Mapa pokaże skład komisji, a tutaj pojawi się pełna lista.</p><p class="hint" style="font-size:14px">Kliknięcie <b>Dyrygenta</b> czyści wybór i przywraca mapę bez kolorów.</p>`;return;}
   const res=compute(selected);paint(res);
-  const {sel,fam,cmEx,st,windFam}=res;
-  const optLbl=windFam?`Głos dodatkowy – liderzy innych grup, muzycy ${windFam[0]==="fl"?"dętych drewnianych":"dętych blaszanych, kotły (2) i perkusja"}${sel.lead?" oraz zastępcy koncertmistrza i wiolonczel":""}`:fam==="str"?"Głos dodatkowy – liderzy innych grup i zastępcy (koncertmistrza, wiolonczel)":sel.sec==="timp"?"Głos dodatkowy – liderzy innych grup oraz zastępcy koncertmistrza i wiolonczel":"Głos dodatkowy – liderzy innych grup";
-  const of=v=>seats.filter(s=>st[s.id]===v);
-  const secL=seats.filter(s=>st[s.id]==="sec"||st[s.id]==="selm"),famL=of("fam"),optL=of("opt"),allL=of("all"),radaSeatL=of("rada"),addL=of("addm");
-  const extraL=cmEx?allL:optL;
+  const {sel,rule,st,groups,raSeats,raMand,voteN,raN,openG,total,optL}=res;
+  const all=rule.kind==="all";
   const warns=[];
-  const radaRows=RADA_SLOTS.map(sl=>{const id=cfg.rada[sl.k];const s=id&&byId[id];
-    if(!s){warns.push(`Nie wyznaczono członka Rady Artystycznej: ${sl.label.toLowerCase()}. Ustaw go w trybie „Skład orkiestry”.`);return `<li><span>${sl.label}</span><span class="note">nie wyznaczono</span></li>`;}
-    let note="";if(st[id]==="sec")note=" · już w sekcji";
-    if(st[id]==="sel"){note=" · stanowisko przesłuchiwane";warns.push(`Członek Rady Artystycznej (${sl.label.toLowerCase()}) zajmuje przesłuchiwane stanowisko. Jeśli to wakat, wyznacz zastępcę w trybie „Skład orkiestry”.`);}
-    return `<li><span>${sl.label}</span><span>${esc(roleLabel(s))}${s.sec!==sel.sec||st[id]==="sel"?" – "+esc(s.secName):""}${note}</span></li>`;}).join("")
-    +OFF.map(o=>`<li><span>Manager orkiestry</span><span>administracja</span></li>`).join("");
-  const radaCount=radaSeatL.length+OFF.length;
-  const base=secL.length+radaCount+famL.length;
-  const mandatory=base+addL.length;
-  const odd=mandatory%2===1;
-  const extra=extraL.length;
-  const total=mandatory+extra;
-  setBar(`<div class="t"><b>${esc(roleLabel(sel))}</b>Komisja ${mandatory} ${odd?"✓":'<span class="bad">✕ parzysta</span>'} · dodatkowe ${extra}</div><button type="button" id="mbarBtn">Skład komisji ↓</button>`);
+  const raList=raSeats.filter(x=>raMand.has(x.s.id)||(all));
+  const raHere=RADA_SLOTS.map(sl=>({sl,s:byId[cfg.rada[sl.k]]})).filter(x=>x.s&&(all||raGroupOf(x.s)===rule.ra));
+  if(!all&&raHere.filter(x=>x.s.id!==selected).length<3)warns.push(`W komisji jest mniej niż troje członków Rady Artystycznej z ${rule.ra==="str"?"sekcji smyczkowej":"dętych i perkusji"}. Uzupełnij Radę w trybie „Skład orkiestry”.`);
+  if(raSeats.some(x=>x.s.id===selected))warns.push("Przesłuchiwane stanowisko zajmuje członek Rady Artystycznej. Jeśli to wakat, wyznacz zastępstwo w Radzie w trybie „Skład orkiestry”.");
+  const inGrp=new Set(groups.filter(g=>!g.single).flatMap(g=>g.mem.map(x=>x.id)));
+  const voteL=seats.filter(s=>(st[s.id]==="vote"||(st[s.id]==="rada"&&!inGrp.has(s.id)))&&!groups.some(g=>g.single&&g.mem[0]===s));
+  const singles=groups.filter(g=>g.single),openGs=groups.filter(g=>!g.cov&&!g.single),covGs=groups.filter(g=>g.cov);
+  const L_=commList(res,voteL,raList);
+  setBar(`<div class="t"><b>${esc(rlab(sel))}</b>Komisja: ${total} os.</div><button type="button" id="mbarBtn">Skład komisji ↓</button>`);
+  const c=termsOf(posOfSeat(sel),workOfSeat(sel));
   p.innerHTML=`
    <div class="eyebrow">Przesłuchanie na stanowisko</div>
-   <div class="target">${esc(roleLabel(sel))}</div>
-   <div class="fam-tag">Grupa: ${esc(sel.secName)} · Rodzina: ${esc(FAM_NAMES[fam])}</div>
-   ${(()=>{const c=CATS[catOfSeat(sel)];return `<div class="earliest">Przy ogłoszeniu dzisiaj przesłuchanie najwcześniej: <b>${fmtD(addMonthsFrom(today0(),c.annMin))}</b> (min. ${c.annMin} mies.; zalecane ${c.annRec} mies.: ${fmtD(addMonthsFrom(today0(),c.annRec))})</div>`;})()}
-   <div class="tally">
-     <div class="m"><div class="n">${mandatory}</div><div class="t">komisja obowiązkowa</div><div class="par ${odd?"ok":"bad"}">${odd?"✓ nieparzysta":"✕ parzysta"}</div></div>
-     <div class="o"><div class="n">${extra}</div><div class="t">${cmEx?"pozostali członkowie orkiestry":"głosy dodatkowe (opcjonalne)"}</div></div>
-     <div><div class="n">${total}</div><div class="t">maks. liczba głosujących</div></div>
-   </div>
-   ${odd?"":`<div class="warn parity"><b>Komisja obowiązkowa liczy ${mandatory} osób – to liczba parzysta.</b> Należy dodać jedną osobę z prawem głosu, aby skład był nieparzysty. Wybierz ją z listy „${cmEx?"Pozostali członkowie orkiestry":"Głos dodatkowy"}” poniżej przyciskiem „Dodaj do komisji”.</div>`}
-   ${fam==="perc"?`<div class="exc" style="border-color:var(--mand);background:color-mix(in srgb,var(--mand) 10%,transparent)"><b>Wyjątek – perkusja i kotły.</b> Komisję obowiązkową tworzą: kotły, cała perkusja, Rada Artystyczna oraz wszyscy liderzy dętych drewnianych i blaszanych. Pozostali liderzy mają głos dodatkowy.</div>`:""}
-   ${fam==="harp"?`<div class="exc" style="border-color:var(--mand);background:color-mix(in srgb,var(--mand) 10%,transparent)"><b>Wyjątek – harfa.</b> Komisję obowiązkową tworzą: harfa, Rada Artystyczna oraz liderzy dętych drewnianych, dętych blaszanych i kotłów.</div>`:""}
-   ${cmEx?`<div class="exc"><b>Wyjątek – ${sel.cm?"koncertmistrz":"zastępca koncertmistrza"}.</b> Głosuje każdy członek orkiestry, każdy ma jeden pełny głos. Komisja obowiązkowa jest zachowana i zaznaczona osobno.</div>`:""}
+   <div class="target">${esc(rlab(sel))}</div>
+   <div class="fam-tag">Grupa: ${esc(sel.secName)} · Zasada: ${esc(rule.title)}</div>
+   <div class="earliest">Przy ogłoszeniu dzisiaj przesłuchanie najwcześniej: <b>${fmtD(nextMon(addMonthsFrom(today0(),c.annMin)))}</b> (najbliższy poniedziałek po min. ${c.annMin} mies.; przy zalecanych ${c.annRec} mies.: ${fmtD(nextMon(addMonthsFrom(today0(),c.annRec)))})</div>
+   <div class="tally1"><span class="n">${total}</span><span class="t">${total===1?"osoba":"osób"} w komisji</span></div>
+   ${all?`<div class="exc"><b>${esc(rule.title)}.</b> Każdy członek orkiestry ma jeden pełny głos. Członkowie Rady Artystycznej muszą być obecni.</div>`:`<p class="rule-desc">${esc(rule.desc)}</p>`}
    ${warns.map(w=>`<div class="warn">${esc(w)}</div>`).join("")}
-   <details open><summary><span class="dot" style="background:var(--mand)"></span>Sekcja: ${fam==="perc"?"Perkusja i kotły":esc(sel.secName)} <span class="cnt">${secL.length}</span></summary>${plist(secL,false)}</details>
-   <details open><summary><span class="dot" style="background:var(--mand)"></span>Rada Artystyczna <span class="cnt">${radaCount} + w sekcji ${RADA_SLOTS.filter(sl=>st[cfg.rada[sl.k]]==="sec").length}</span></summary><ul class="radalist">${radaRows}</ul></details>
-   <details open><summary><span class="dot" style="background:var(--mand)"></span>${FAM_LEADERS[fam]} <span class="cnt">${famL.length}</span></summary>${plist(famL,true)}</details>
-   ${addL.length?`<details open><summary><span class="dot" style="background:var(--mand)"></span>Dodani do komisji (nieparzysty skład) <span class="cnt">${addL.length}</span></summary>${plist(addL,true,true)}</details>`:""}
-   <details ${odd?"":"open"}><summary><span class="dot" style="background:var(--add)"></span>${cmEx?"Pozostali członkowie orkiestry":""+""+optLbl+""} <span class="cnt">${extra}</span></summary>${cmEx?"":`<p class="hint">${windFam?`Udział nieobowiązkowy. Na przesłuchanie w dętych może przyjść i głosować każdy muzyk ${windFam[0]==="fl"?"dętych drewnianych":"dętych blaszanych, drugi kotlista i jeden perkusista"} oraz lider dowolnej grupy${sel.lead?"; na pierwsze głosy także zastępcy koncertmistrza i wiolonczel":""}.`:fam==="str"?"Udział nieobowiązkowy. Na przesłuchanie w kwintecie smyczkowym może przyjść i głosować każdy zastępca koncertmistrza, zastępca prowadzącego wiolonczel oraz lider dowolnej grupy.":sel.sec==="timp"?"Udział nieobowiązkowy. Na przesłuchanie na kotły może przyjść i głosować lider dowolnej grupy oraz zastępcy koncertmistrza i zastępca prowadzącego wiolonczel.":"Udział nieobowiązkowy. Jeśli lider przyjdzie, ma prawo głosu."}</p>`}${plist(extraL,true,true)}</details>
+   ${listHTML(L_)}
    <div class="row"><button class="btn primary" type="button" id="copyBtn">Kopiuj skład komisji</button></div>
    <div class="toast" id="toast"></div>
    <textarea id="copyFallback" hidden readonly aria-label="Skład komisji do skopiowania"></textarea>`;
-  p.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const id=b.dataset.add;if(added.has(id))added.delete(id);else added.add(id);renderAudit();});
-  document.getElementById("copyBtn").onclick=()=>copyText(buildText(res,{secL,famL,addL,extraL,mandatory,extra,total,odd}));
+  document.getElementById("copyBtn").onclick=()=>copyText(buildText(res,L_));
 }
 
-function buildText(res,d){
-  const {sel,fam,cmEx,st,windFam}=res;const L=[];
-  L.push(`SKŁAD KOMISJI – przesłuchanie na stanowisko: ${roleLabel(sel)} (${sel.secName})`);
-  L.push(`Komisja obowiązkowa: ${d.mandatory} os. (${d.odd?"nieparzysta":"PARZYSTA – należy dodać osobę"}) | ${cmEx?"pozostali członkowie orkiestry":"głosy dodatkowe"}: ${d.extra} | maks. głosujących: ${d.total}`);
-  if(cmEx)L.push("Wyjątek: przesłuchanie na "+(sel.cm?"koncertmistrza":"zastępcę koncertmistrza")+" – głosuje każdy członek orkiestry (1 pełny głos).");
-  if(fam==="perc")L.push("Wyjątek: perkusja i kotły – komisja: kotły, cała perkusja, Rada Artystyczna, wszyscy liderzy dętych drewnianych i blaszanych.");
-  if(fam==="harp")L.push("Wyjątek: harfa – komisja: harfa, Rada Artystyczna, liderzy dętych drewnianych, blaszanych i kotłów.");
-  L.push("",`1. Sekcja (${fam==="perc"?"Perkusja i kotły":sel.secName}):`);d.secL.forEach(s=>L.push("   - "+roleLabel(s)));
-  L.push("","2. Rada Artystyczna:");
-  RADA_SLOTS.forEach(sl=>{const s=byId[cfg.rada[sl.k]];L.push(`   - ${sl.label}: ${s?whoFull(s):"nie wyznaczono"}${s&&st[s.id]==="sec"?" [w sekcji]":""}${s&&st[s.id]==="sel"?" [przesłuchiwane stanowisko]":""}`);});
-  L.push("   - Manager orkiestry");
-  L.push("",`3. ${FAM_LEADERS[fam]}:`);d.famL.forEach(s=>L.push("   - "+whoFull(s)));
-  let n=4;
-  if(d.addL.length){L.push("",`${n++}. Dodani do komisji (nieparzysty skład):`);d.addL.forEach(s=>L.push("   - "+whoFull(s)));}
-  const sch=schedText();
-  L.push("",`${n}. ${cmEx?"Pozostali członkowie orkiestry (głos)":"Głos dodatkowy (udział nieobowiązkowy) – liderzy innych grup"+(windFam?(windFam[0]==="fl"?" i muzycy dętych drewnianych":" i muzycy dętych blaszanych, kotły (2) i perkusja"):fam==="str"?" i zastępcy (koncertmistrza, wiolonczel)":sel.sec==="timp"?" oraz zastępcy koncertmistrza i wiolonczel":"")+(windFam&&sel.lead?" oraz zastępcy koncertmistrza i wiolonczel":"")+""}:`);d.extraL.forEach(s=>L.push("   - "+whoFull(s)));
-  if(sch)L.push("",sch);
+function buildText(res,C){
+  const {sel,rule,total,openG}=res;const L=[];
+  L.push(`SKŁAD KOMISJI – przesłuchanie na stanowisko: ${rlab(sel)} (${sel.secName})`);
+  L.push(`Zasada: ${rule.title}. Komisja: ${total} os.`);
+  if(rule.desc)L.push(rule.desc);
+  C.forEach((blk,i)=>{L.push("",`${i+1}. ${blk.title}${blk.sub?" ("+blk.sub+")":""}:`);const line=r=>`   - ${r.name}${r.home?" [sekcja, do której jest przesłuchanie]":""}: ${r.txt}`;if(blk.key==="v")famSplit(blk.rows).forEach(g=>{const n=g.rows.reduce((s,r)=>s+(r.cnt||0),0);L.push("",`   ${(FAM_NAME[g.f]||"").toUpperCase()}${n?` (${n} os.)`:" (opcjonalnie)"}`);g.rows.forEach(r=>L.push(line(r)));});else blk.rows.forEach(r=>L.push(line(r)));});
+  const sch=schedText();if(sch)L.push("",sch);
   return L.join("\n");
 }
+
 function copyText(t){const toast=document.getElementById("toast");const fb=document.getElementById("copyFallback");
   const done=()=>{toast.textContent="Skopiowano do schowka.";};
   const fail=()=>{fb.hidden=false;fb.value=t;fb.focus();fb.select();toast.textContent="Zaznaczono tekst – skopiuj go skrótem Ctrl+C / Cmd+C.";};
@@ -664,7 +875,7 @@ function renderEdit(){
    ${syncMsg?`<div class="warn">${esc(syncMsg)}</div>`:""}
    ${seatForm}
    ${editMsg?`<div class="warn">${esc(editMsg)}</div>`:""}
-   <div class="field"><label>Rada Artystyczna</label><ul class="radalist">${RADA_SLOTS.map(sl=>{const h=byId[cfg.rada[sl.k]];return `<li><span>${sl.label}</span><span>${h?esc(roleLabel(h))+" – "+esc(h.secName):'<span class="note">nie wyznaczono</span>'}</span></li>`;}).join("")}<li><span>Manager orkiestry</span><span>administracja</span></li></ul></div>
+   <div class="field"><label>Rada Artystyczna</label><ul class="radalist">${RADA_SLOTS.map(sl=>{const h=byId[cfg.rada[sl.k]];return `<li><span>${sl.label}</span><span>${h?esc(roleLabel(h))+" – "+esc(h.secName):'<span class="note">nie wyznaczono</span>'}</span></li>`;}).join("")}</ul></div>
    <div class="field"><label>Stanowiska w sekcjach · razem ${total}</label><p class="hint" style="margin:0 0 4px">Przyciskami − / + zmieniasz liczbę stanowisk danego rodzaju. Mapa i komisje przeliczają się od razu. Usuwane jest zawsze ostatnie stanowisko danego rodzaju.</p>${secRows}</div>
    ${canEdit&&!PUB?`<div class="pubbox"><div class="eyebrow">Wersja publiczna</div><p class="hint" style="margin:4px 0 8px">Plik HTML z aktualnym składem dla osób bez konta Claude: działa w każdej przeglądarce, na komputerze i telefonie, bez trybu edycji. Po każdej zmianie składu pobierz nowy plik index.html i wgraj go w miejsce poprzedniego na GitHub Pages – adres strony się nie zmienia.</p><button class="btn primary" type="button" id="pubBtn">Pobierz wersję publiczną</button></div>`:""}
    <details><summary>Kopia zapasowa składu</summary>
@@ -689,7 +900,7 @@ function renderEdit(){
 }
 
 function pick(id){
-  if(mode==="audit"){if(selected!==id)added.clear();selected=id;renderAudit();renderSched();}
+  if(mode==="audit"){selected=id;schedFromSeat(byId[id]);renderAudit();renderSched();}
   else{editing=id;resetArmed=false;editMsg="";renderEdit();const rs=document.getElementById("radaSel");if(rs)rs.focus();}
 }
 function setMode(m){hideTip();mode=m;document.getElementById("modeAudit").setAttribute("aria-pressed",m==="audit");document.getElementById("modeEdit").setAttribute("aria-pressed",m==="edit");render();}
@@ -699,14 +910,26 @@ document.getElementById("modeEdit").onclick=()=>setMode("edit");
 if(PUB){document.getElementById("modeEdit").hidden=true;document.querySelector(".modes").hidden=true;
   const sub=document.querySelector(".sub");sub.textContent+=` Skład orkiestry według stanu z dnia ${PUB.date}.`;}
 /* Harmonogram przesłuchania */
-const CATS={
-  first:{label:"Koncertmistrz lub pierwszy głos w dętych, kwintecie i perkusji, harfa",annMin:4,annRec:6,closeM:2,selD:14,invW:6},
-  winds:{label:"Instrumenty dęte (poza pierwszymi głosami), zastępcy koncertmistrza i wiolonczel",annMin:3,annRec:4,closeM:2,selD:14,invW:5},
-  tutti:{label:"Muzyk tutti",annMin:3,annRec:4,closeM:2,selD:7,invW:5}
+const WORK={
+  first:{label:"Koncertmistrz, lider, pierwszy głos",annMin:4,annRec:6,closeM:2,selD:14,invW:6},
+  other:{label:"Pozostałe pozycje w orkiestrze",annMin:3,annRec:4,closeM:2,selD:14,invW:5},
+  sub:{label:"Zastępstwo",annMin:2,annRec:3,closeM:1,selD:7,invW:3}
 };
-const WIND_SECS=["fl","ob","cl","fg","hn","tp","tb","tu"];
-const catOfSeat=s=>s.lead?"first":(WIND_SECS.includes(s.sec)||isDep(s))?"winds":"tutti";
+const POS=[
+  {k:"cm",l:"Koncertmistrz",w:"first"},{k:"zk",l:"Zastępca koncertmistrza",w:"other"},{k:"slead",l:"Lider sekcji smyczkowej",w:"first"},
+  {k:"w1",l:"1 głos w dętych drewnianych",w:"first"},{k:"b1",l:"1 głos w dętych blaszanych",w:"first"},
+  {k:"wo",l:"Dęte drewniane poza 1 głosem",w:"other"},{k:"bo",l:"Dęte blaszane poza 1 głosem",w:"other"},
+  {k:"kph",l:"Kotły, perkusja, harfa",w:"first"},{k:"qt",l:"Muzyk tutti w kwintecie",w:"other",tutti:1}
+];
+const POSK=Object.fromEntries(POS.map(p=>[p.k,p]));
+function posOfSeat(s){if(s.cm)return "cm";if(isDep(s))return "zk";if(QUINT.includes(s.sec))return s.lead?"slead":"qt";
+  if(WOOD.includes(s.sec))return s.lead?"w1":"wo";if(BRASS.includes(s.sec))return s.lead?"b1":"bo";return "kph";}
+function workOfSeat(s){const p=posOfSeat(s);if(p==="kph")return s.sec==="perc"?"other":"first";return POSK[p].w;}
+let schPos=null,schWork=null;
+function schedFromSeat(s){if(!s)return;schPos=posOfSeat(s);schWork=workOfSeat(s);}
 const dfmt=new Intl.DateTimeFormat("pl-PL",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const dfmtS=new Intl.DateTimeFormat("pl-PL",{day:"numeric",month:"long",year:"numeric"});
+const dfmtW=new Intl.DateTimeFormat("pl-PL",{weekday:"long"});
 const fmtD=d=>dfmt.format(d);
 function parseD(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?new Date(+m[1],+m[2]-1,+m[3]):null;}
 function subMonths(d,n){const y=d.getFullYear(),m=d.getMonth()-n;const last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(d.getDate(),last));}
@@ -714,47 +937,67 @@ const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 function today0(){const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate());}
 function relTxt(d){const n=Math.round((d-today0())/86400000);
   if(n===0)return{t:"dzisiaj",late:false};if(n>0)return{t:n===1?"jutro":`za ${n} dni`,late:false};return{t:`termin minął ${-n} ${-n===1?"dzień":"dni"} temu`,late:true};}
+function termsOf(pos,work){const c={...WORK[work]};if(work!=="sub"&&POSK[pos]&&POSK[pos].tutti)c.selD=7;return c;}
+const tyg=n=>n===1?"1 tydzień":n<5?`${n} tygodnie`:`${n} tygodni`;
 function schedule(){
   const d=parseD(document.getElementById("audDate").value);
-  const sel=document.getElementById("audCat").value;
-  const seat=selected&&byId[selected];
-  const key=sel==="auto"?(seat?catOfSeat(seat):null):sel;
-  if(!d||!key)return {d,key,seat,sel};
-  const c=CATS[key];
+  const pos=schPos,work=schWork,seat=selected&&byId[selected];
+  if(!work)return {d,pos,work,seat};
+  const c=termsOf(pos,work);
+  if(!d)return {d,pos,work,seat,c};
   const close=subMonths(d,c.closeM);
   const rows=[
-    {cls:"rec",what:"Ogłoszenie przesłuchania – termin zalecany",rule:`Publikacja w internecie i na stronie orkiestry, ${c.annRec} mies. przed przesłuchaniem`,date:subMonths(d,c.annRec)},
-    {cls:"",what:"Ogłoszenie przesłuchania – najpóźniej",rule:`Publikacja w internecie i na stronie orkiestry, minimum ${c.annMin} mies. przed przesłuchaniem`,date:subMonths(d,c.annMin)},
-    {cls:"",what:"Zamknięcie przyjmowania zgłoszeń",rule:`Najpóźniej ${c.closeM} mies. przed przesłuchaniem`,date:close},
-    {cls:"",what:"Wybór kandydatów przez komisję",rule:`Komisja ma ${c.selD===7?"1 tydzień":"2 tygodnie"} od zamknięcia zgłoszeń`,date:addDays(close,c.selD)},
-    {cls:"",what:"Wysłanie zaproszeń do kandydatów",rule:`Najpóźniej ${c.invW} tygodni przed przesłuchaniem`,date:addDays(d,-7*c.invW)},
-    {cls:"aud",what:"Przesłuchanie",rule:"",date:d}
+    {cls:"rec",key:"annRec",what:"Ogłoszenie – termin zalecany",rule:`Publikacja w internecie i na stronie orkiestry, ${c.annRec} mies. przed przesłuchaniem`,date:subMonths(d,c.annRec)},
+    {cls:"",key:"ann",what:"Ogłoszenie – najpóźniej",rule:`Publikacja w internecie i na stronie orkiestry, minimum ${c.annMin} mies. przed przesłuchaniem`,date:subMonths(d,c.annMin)},
+    {cls:"",key:"close",what:"Zamknięcie przyjmowania zgłoszeń",rule:`Najpóźniej ${c.closeM} mies. przed przesłuchaniem`,date:close},
+    {cls:"",key:"sel",what:"Preselekcja – komisja wybiera kandydatów do",rule:`Komisja ma ${tyg(c.selD/7)} od zamknięcia zgłoszeń`,date:addDays(close,c.selD)},
+    {cls:"",key:"inv",what:"Wysłanie zaproszeń do osób wybranych w preselekcji do",rule:`Najpóźniej ${tyg(c.invW)} przed przesłuchaniem`,date:addDays(d,-7*c.invW)},
+    {cls:"aud",key:"aud",what:"Przesłuchanie",rule:"",date:d}
   ];
-  return {d,key,seat,sel,c,rows};
+  return {d,pos,work,seat,c,rows};
 }
+function renderPickers(){
+  const pc=document.getElementById("posChips");if(pc){
+  pc.innerHTML=POS.map(p=>`<button type="button" class="chip-btn" role="radio" aria-checked="${schPos===p.k}" data-pos="${p.k}">${esc(p.l)}</button>`).join("");
+  pc.querySelectorAll("[data-pos]").forEach(b=>b.onclick=()=>{schPos=b.dataset.pos;schWork=POSK[schPos].w;renderSched();});}
+  const ws=document.getElementById("workSeg");
+  ws.innerHTML=Object.entries(WORK).map(([k,w])=>`<button type="button" class="seg-btn" role="radio" aria-checked="${schWork===k}" data-work="${k}"><b>${esc(w.label)}</b><span>ogłoszenie min. ${w.annMin} mies. · zaproszenia min. ${tyg(w.invW)} przed</span></button>`).join("");
+  ws.querySelectorAll("[data-work]").forEach(b=>b.onclick=()=>{schWork=b.dataset.work;renderSched();});
+}
+const dShort=new Intl.DateTimeFormat("pl-PL",{day:"numeric",month:"short",year:"numeric"});
 function renderSched(){
   const out=document.getElementById("schedOut");if(!out)return;
+  renderPickers();
   const r=schedule();
-  const eb=document.getElementById("earlyBox");eb.hidden=!r.key;
-  if(r.key){const c=CATS[r.key];const ann=parseD(document.getElementById("annDate").value)||today0();const isToday=+ann===+today0();
-    const e1=addMonthsFrom(ann,c.annMin),e2=addMonthsFrom(ann,c.annRec);
-    document.getElementById("earlyOut").innerHTML=`<div class="early-res"><span class="k">Najwcześniejsza możliwa data przesłuchania (minimum ${c.annMin} mies. od ogłoszenia)</span><span class="v main">${fmtD(e1)}</span><span class="k">Data przy zalecanym wyprzedzeniu (${c.annRec} mies.)</span><span class="v">${fmtD(e2)}</span></div>
-      <div class="row" style="margin-top:8px"><button type="button" class="btn" id="useEarliest">Ustaw najwcześniejszą datę jako datę przesłuchania</button></div>`;
+  const el2=document.getElementById("earlyLine");
+  if(r.c){const e1=nextMon(addMonthsFrom(today0(),r.c.annMin));
+    el2.hidden=false;el2.innerHTML=`Najwcześniej możliwy termin (przy ogłoszeniu dzisiaj): <b>${fmtD(e1)}</b> <button type="button" class="linkbtn" id="useEarliest">Ustaw</button>`;
     document.getElementById("useEarliest").onclick=()=>setAudDate(e1);}
-  let catLine="";
-  if(r.key){const why=r.sel==="auto"&&r.seat?` – na podstawie stanowiska: ${esc(roleLabel(r.seat))} (${esc(r.seat.secName)})`:"";catLine=`<p class="cat-line">Terminy dla kategorii: <b>${esc(CATS[r.key].label)}</b>${why}</p>`;}
-  if(!r.key){out.innerHTML=`<p class="hint" style="font-size:13.5px">Wybierz stanowisko na mapie albo rodzaj stanowiska z listy, aby wyliczyć terminy.</p>`;return;}
-  if(!r.d){out.innerHTML=catLine+`<p class="hint" style="font-size:13.5px">Wpisz proponowaną datę przesłuchania, a narzędzie wyliczy terminy ogłoszenia, zamknięcia zgłoszeń, wyboru kandydatów i wysłania zaproszeń.</p>`;return;}
-  const lateAnn=r.rows[1].date<today0();
-  out.innerHTML=catLine+(lateAnn?`<div class="warn"><b>Na tę datę przesłuchania jest już za późno.</b> Ostatni termin ogłoszenia (${fmtD(r.rows[1].date)}) minął. Najwcześniejsza możliwa data przesłuchania przy ogłoszeniu dzisiaj to ${fmtD(addMonthsFrom(today0(),r.c.annMin))}.</div>`:"")+
-   `<ol class="tl">${r.rows.map(x=>{const rel=relTxt(x.date);return `<li class="${x.cls}"><span class="what">${x.what}${x.rule?`<span class="rule">${x.rule}</span>`:""}</span><span class="when"><span class="date">${fmtD(x.date)}</span><span class="rel ${rel.late&&x.cls!=="aud"?"late":""}">${rel.t}</span></span></li>`;}).join("")}</ol>
-   <div class="row" style="margin-top:10px"><button class="btn" type="button" id="schedCopy">Kopiuj harmonogram</button></div><div class="toast" id="schedToast"></div>`;
+  else el2.hidden=true;
+  if(!r.work){out.innerHTML=`<div class="sched-empty">Wybierz rodzaj pracy albo kliknij miejsce na mapie.</div>`;return;}
+  if(!r.d){out.innerHTML=`<div class="sched-empty">Wybierz poniedziałek przesłuchania – terminy pojawią się tutaj.</div>`;return;}
+  const R=Object.fromEntries(r.rows.map(x=>[x.key,x]));
+  const node=(x,lab,extra)=>{const rel=relTxt(x.date);const late=rel.late&&x.key!=="aud";
+    return `<li class="${x.key==="aud"?"aud":""}${late?" late":""}"><span class="tl2-dot"></span><span class="tl2-lab">${lab}</span><span class="tl2-date">${dShort.format(x.date)}</span><span class="tl2-sub">${dfmtW.format(x.date)} · ${late?"minął":rel.t}</span>${extra||""}</li>`;};
+  const lateAnn=R.ann.date<today0();
+  out.innerHTML=(lateAnn?`<div class="warn"><b>Za późno na tę datę.</b> Termin ogłoszenia minął – wybierz późniejszy poniedziałek albo kliknij „Ustaw”, aby wpisać najwcześniejszy możliwy.</div>`:"")+
+   `<ol class="tl2">
+     ${node(R.ann,"Ogłoś najpóźniej",`<span class="tl2-rec">zalecane: ${dShort.format(R.annRec.date)}</span>`)}
+     ${node(R.close,"Zamknij zgłoszenia")}
+     ${node(R.sel,"Preselekcja: komisja wybiera do")}
+     ${node(R.inv,"Wyślij zaproszenia do osób wybranych w preselekcji do")}
+     ${node(R.aud,"Przesłuchanie")}
+   </ol>
+   <div class="tl2-foot"><span>${esc(WORK[r.work].label)}${r.seat?` · ${esc(rlab(r.seat))}`:""}</span><button class="linkbtn" type="button" id="schedCopy">Kopiuj harmonogram</button><span class="toast" id="schedToast"></span></div>`;
   document.getElementById("schedCopy").onclick=()=>{const t=schedText();const ts=document.getElementById("schedToast");
-    try{navigator.clipboard.writeText(t).then(()=>{ts.textContent="Skopiowano harmonogram.";},()=>{ts.textContent="Nie udało się skopiować – zaznacz terminy ręcznie.";});}catch(e){ts.textContent="Nie udało się skopiować – zaznacz terminy ręcznie.";}};
+    try{navigator.clipboard.writeText(t).then(()=>{ts.textContent="Skopiowano.";},()=>{ts.textContent="Nie udało się skopiować.";});}catch(e){ts.textContent="Nie udało się skopiować.";}};
 }
+const FIRST_AUD=new Date(2027,1,8);
+const audOk=d=>d.getDay()===1&&d>=FIRST_AUD;
+function nextMon(d){let x=d<FIRST_AUD?new Date(FIRST_AUD):new Date(d.getFullYear(),d.getMonth(),d.getDate());while(x.getDay()!==1)x=addDays(x,1);return x;}
 function addMonthsFrom(d,n){const y=d.getFullYear(),m=d.getMonth()+n;const last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(d.getDate(),last));}
 function schedText(){const r=schedule();if(!r.rows)return "";
-  return [`HARMONOGRAM PRZESŁUCHANIA (${r.c.label}${r.seat&&r.sel==="auto"?" – "+roleLabel(r.seat)+", "+r.seat.secName:""})`,...r.rows.map(x=>`- ${x.what}: ${fmtD(x.date)}`)].join("\n");}
+  return [`HARMONOGRAM PRZESŁUCHANIA – ${WORK[r.work].label}${r.seat?" ("+rlab(r.seat)+", "+r.seat.secName+")":""}`,...r.rows.map(x=>`- ${x.what}: ${fmtD(x.date)}`)].join("\n");}
 /* Kalendarz wyboru daty */
 const MONTHS=["styczeń","luty","marzec","kwiecień","maj","czerwiec","lipiec","sierpień","wrzesień","październik","listopad","grudzień"];
 const WD=["Pn","Wt","Śr","Cz","Pt","So","Nd"];
@@ -766,14 +1009,14 @@ function makeDp(o){
     const y=view.getFullYear(),m=view.getMonth();const cur=parseD(inp.value),t0=today0();
     const first=new Date(y,m,1);const lead=(first.getDay()+6)%7;const start=new Date(y,m,1-lead);
     let cells="";for(let i=0;i<42;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);const wd=(d.getDay()+6)%7;
-      const c=["dp-day"];if(d.getMonth()!==m)c.push("out");if(wd>4)c.push("we");if(+d===+t0)c.push("today");if(cur&&+d===+cur)c.push("on");
-      cells+=`<button type="button" class="${c.join(" ")}" data-d="${iso(d)}" aria-label="${fmtD(d)}"${cur&&+d===+cur?' aria-pressed="true"':""}>${d.getDate()}</button>`;}
+      const c=["dp-day"];const ok=!o.allow||o.allow(d);if(!ok)c.push("off");if(d.getMonth()!==m)c.push("out");if(wd>4)c.push("we");if(+d===+t0)c.push("today");if(cur&&+d===+cur)c.push("on");
+      cells+=`<button type="button" class="${c.join(" ")}" data-d="${iso(d)}" aria-label="${fmtD(d)}"${ok?"":" disabled"}${cur&&+d===+cur?' aria-pressed="true"':""}>${d.getDate()}</button>`;}
     pop.innerHTML=`<div class="dp-head"><button type="button" class="dp-nav" data-nav="-12" aria-label="Poprzedni rok">«</button><button type="button" class="dp-nav" data-nav="-1" aria-label="Poprzedni miesiąc">‹</button><div class="ttl">${MONTHS[m]} ${y}</div><button type="button" class="dp-nav" data-nav="1" aria-label="Następny miesiąc">›</button><button type="button" class="dp-nav" data-nav="12" aria-label="Następny rok">»</button></div>
      <div class="dp-grid">${WD.map((w,i)=>`<div class="wd${i>4?" we":""}">${w}</div>`).join("")}${cells}</div>
      <div class="dp-foot"><button type="button" data-act="today">Dzisiaj</button><button type="button" data-act="clear">${o.clearTxt||"Wyczyść"}</button></div>`;
   }
-  function open(){const cur=parseD(inp.value)||today0();view=new Date(cur.getFullYear(),cur.getMonth(),1);draw();pop.hidden=false;btn.setAttribute("aria-expanded","true");
-    const f=pop.querySelector(".dp-day.on")||pop.querySelector(".dp-day.today");if(f)f.focus();}
+  function open(){const cur=parseD(inp.value)||(o.start?o.start():today0());view=new Date(cur.getFullYear(),cur.getMonth(),1);draw();pop.hidden=false;btn.setAttribute("aria-expanded","true");
+    const f=pop.querySelector(".dp-day.on")||pop.querySelector(".dp-day.today:not([disabled])")||pop.querySelector(".dp-day:not([disabled]):not(.out)")||pop.querySelector(".dp-day:not([disabled])");if(f)f.focus();}
   function close(fb){pop.hidden=true;btn.setAttribute("aria-expanded","false");if(fb)btn.focus();}
   btn.addEventListener("click",()=>{if(pop.hidden)open();else close();});
   pop.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
@@ -787,12 +1030,12 @@ function makeDp(o){
     const d=addDays(parseD(b.dataset.d),mv);if(d.getMonth()!==view.getMonth()){view=new Date(d.getFullYear(),d.getMonth(),1);draw();}
     const n=pop.querySelector(`[data-d="${iso(d)}"]`);if(n)n.focus();});
   document.addEventListener("pointerdown",e=>{if(!pop.hidden&&!e.target.closest("#"+o.wrap))close();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden)close(true);});
   return {set};
 }
-const audDp=makeDp({btn:"audDateBtn",pop:"dpPop",input:"audDate",txt:"audDateTxt",wrap:"dpAud",ph:"Wybierz datę",onChange:()=>renderSched()});
-const annDp=makeDp({btn:"annDateBtn",pop:"dpPopAnn",input:"annDate",txt:"annDateTxt",wrap:"dpAnn",ph:"dzisiaj",clearTxt:"Wróć do dzisiaj",todayPicks:true,onChange:()=>renderSched()});
+const audDp=makeDp({btn:"audDateBtn",pop:"dpPop",input:"audDate",txt:"audDateTxt",wrap:"dpAud",ph:"Wybierz poniedziałek",allow:audOk,start:()=>today0()<FIRST_AUD?FIRST_AUD:today0(),onChange:()=>renderSched()});
 const setAudDate=d=>audDp.set(d);
-document.getElementById("audCat").addEventListener("change",renderSched);
+
 function setBar(html){const b=document.getElementById("mbar");if(!html){b.hidden=true;b.innerHTML="";return;}b.innerHTML=html;b.hidden=false;
   document.getElementById("mbarBtn").onclick=()=>document.getElementById("panel").scrollIntoView({behavior:"smooth",block:"start"});}
 const NOJS_HTML=(()=>{const nj=document.getElementById("nojs");const h=nj?nj.outerHTML:"";if(nj)nj.remove();return h;})();
