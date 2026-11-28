@@ -20,8 +20,8 @@ h1{font-family:var(--f-display);font-weight:700;font-size:clamp(22px,3vw,30px);m
 .modes button{font:inherit;font-weight:600;border:0;background:transparent;color:var(--muted);padding:7px 12px;border-radius:7px;cursor:pointer}
 .modes button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 .modes button:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:16px;align-items:start}
-@media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}.leftcol{display:contents}#nojs{order:0}.stage-card{order:1}.sched{order:2;margin-top:0}.panel{order:3}.legend{order:4;margin-top:0}}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+@media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}.leftcol{display:contents}#nojs{order:0}.stage-card{order:1}.sched{order:2;margin-top:0}.panel{order:3;margin-top:0}.legend{order:4;margin-top:0}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px}
 .stage-card{padding:12px;min-width:0}
 .stage-scroll{overflow-x:auto}
@@ -275,7 +275,7 @@ svg#stage{display:block;width:100%;min-width:720px;height:auto}
   .tl2-lab{grid-column:2}.tl2-date{grid-column:2;font-size:16px}.tl2-sub{grid-column:2}.tl2-rec{grid-column:2}
 }
 /* Legenda */
-.legend{margin-top:16px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px}
+.legend{padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;position:sticky;top:calc(env(safe-area-inset-top, 0px) + 12px);max-height:calc(100vh - 24px);overflow:auto;min-width:0}
 @media (max-width:760px){.legend{grid-template-columns:minmax(0,1fr)}}
 .legend h2,.panel h2{font-family:var(--f-display);font-size:17px;font-weight:700;margin:0 0 10px}
 .legend h3{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:14px 0 6px}
@@ -291,8 +291,8 @@ svg#stage{display:block;width:100%;min-width:720px;height:auto}
 .rules li{padding-left:2px}
 .grp{font-size:13px;color:var(--muted)}
 /* Panel */
-.panel{padding:16px;position:sticky;top:calc(env(safe-area-inset-top, 0px) + 12px);max-height:calc(100vh - 24px);overflow:auto;min-width:0}
-@media (max-width:980px){.panel{position:static;max-height:none}}
+.panel{padding:18px;margin-top:16px;min-width:0}
+@media (max-width:980px){.legend{position:static;max-height:none}}
 .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
 .target{font-family:var(--f-display);font-size:21px;font-weight:700;margin:2px 0 2px;line-height:1.2}
 .fam-tag{color:var(--muted);font-size:13px}
@@ -404,11 +404,14 @@ textarea{min-height:90px;font-family:ui-monospace,Menlo,Consolas,monospace;font-
    <div class="tl2-foot"><span>Koncertmistrz, lider, pierwszy głos · Altówka</span><button class="linkbtn" type="button" id="schedCopy">Kopiuj harmonogram</button><span class="toast" id="schedToast"></span></div></div>
       </section>
 
-      <section class="card legend" aria-label="Legenda">
+      <section class="card panel" id="panel" aria-live="polite"></section>
+    </div>
+
+    <aside class="card legend" aria-label="Legenda">
         <div>
           <h2>Legenda kolorów</h2>
           <ul class="keys">
-            <li><span class="sw sel"></span><div><b>Stanowisko, na które jest przesłuchanie</b><span class="d">Wybrane miejsce (wakat). Nie wchodzi do komisji. Wyjątek: przy przesłuchaniu na harfę harfa głosuje (żółta z czerwoną obwódką).</span></div></li>
+            <li><span class="sw sel"></span><div><b>Stanowisko, na które jest przesłuchanie</b><span class="d">Wybrane miejsce (wakat). Nie wchodzi do komisji. Wyjątek: przy przesłuchaniu na harfę harfa głosuje (żółta z zieloną obwódką).</span></div></li>
             <li><span class="sw mand"></span><div><b>Komisja – głosuje</b><span class="d">Jeden kolor dla całej komisji. Członek komisji, który bierze udział w przesłuchaniu imiennie, w tym obowiązkowo obecni członkowie Rady Artystycznej.</span></div></li>
             <li><span class="sw pick"></span><div><b>Jeden z grupy</b><span class="d">Jaśniejszy odcień koloru komisji, miejsca objęte ramką z oznaczeniem „1 z 2” lub „1 z 3”: uprawnione są wszystkie osoby z ramki, ale na przesłuchanie przychodzi <b>dokładnie jedna</b> z nich. Ustalają to między sobą.</span></div></li>
             <li><span class="ratag" style="width:auto;padding:0 4px;background:#fff;color:var(--pick-ink);border:1.5px dashed var(--pick-ink)">RA +1*</span><div><b>Grupa z członkiem Rady (gwiazdka)</b><span class="d">W grupie, w której siedzi członek Rady Artystycznej z dętych lub perkusji (obecnie waltornie, fagoty, perkusja), członek Rady jest obecny obowiązkowo, a <b>dodatkowo może – ale nie musi – przyjść jeszcze jedna osoba</b> z tej grupy (białe miejsca z przerywaną obwódką w ramce „RA +1*”).</span></div></li>
@@ -453,11 +456,8 @@ textarea{min-height:90px;font-family:ui-monospace,Menlo,Consolas,monospace;font-
               Kliknięcie miejsca na mapie samo ustawia rodzaj pracy; można go zmienić ręcznie. Pod datą narzędzie pokazuje najwcześniejszy możliwy poniedziałek przesłuchania przy ogłoszeniu dzisiaj (przycisk „Ustaw” wpisuje go do kalendarza). Wszystkie daty przeliczają się codziennie same.</li>
           </ol>
         </div>
-      </section>
-    </div>
-
-    <aside class="card panel" id="panel" aria-live="polite"></aside>
-<div id="tip" role="tooltip" hidden="" style="left: 606.32px; top: 514.61px;"></div>
+      </aside>
+<div id="tip" role="tooltip" hidden="" style="left: 624.43px; top: 526.87px;"></div>
 <div id="mbar" hidden=""></div>
   </div>
 </div><script>window.__NFM_PUBLIC__={"cfg":{"counts":{"vn1":[3,2,14],"vn2":[2,12],"vla":[2,12],"vc":[2,1,10],"cb":[2,6],"fl":[2,1,1],"ob":[2,1,1],"cl":[2,1,1],"fg":[2,1,1],"hn":[3,2,2],"tp":[2,3],"tb":[2,1,1],"tu":[1],"hp":[1],"perc":[4],"timp":[2]},"rada":{"cm":"vn1-0-1","str":"vla-1-1","wood":"fg-0-2","brass":"hn-0-2","perc":"perc-0-2","insp":"cb-1-1"}},"date":"28.11.2026"};</script><script>
@@ -804,7 +804,7 @@ function render(){if(mode==="audit")renderAudit();else renderEdit();renderSched(
 
 function renderAudit(){
   const p=document.getElementById("panel");p.classList.remove("ro-mode");
-  if(!selected){setBar(null);paint(null);p.innerHTML=`<div class="eyebrow">Przesłuchanie</div><div class="target">Wybierz stanowisko</div><p class="hint" style="font-size:14px;margin-top:8px">Kliknij miejsce na mapie orkiestry, na które odbywa się przesłuchanie. Mapa pokaże skład komisji, a tutaj pojawi się pełna lista.</p><p class="hint" style="font-size:14px">Kliknięcie <b>Dyrygenta</b> czyści wybór i przywraca mapę bez kolorów.</p>`;return;}
+  if(!selected){setBar(null);paint(null);p.innerHTML=`<div class="eyebrow">Przesłuchanie</div><div class="target">Wybierz stanowisko</div><p class="hint" style="font-size:14px;margin-top:8px">Kliknij miejsce na mapie orkiestry, na które odbywa się przesłuchanie. Mapa pokaże skład komisji, a poniżej pojawi się pełna lista.</p><p class="hint" style="font-size:14px">Kliknięcie <b>Dyrygenta</b> czyści wybór i przywraca mapę bez kolorów.</p>`;return;}
   const res=compute(selected);paint(res);
   const {sel,rule,st,groups,raSeats,raMand,voteN,raN,openG,total,optL}=res;
   const all=rule.kind==="all";
